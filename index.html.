@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppKota - Portal de Aplicativos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#17243b}
+header{background:#101c30;color:white;padding:20px}
+.logo{font-size:28px;font-weight:bold;color:#fff}
+.logo span{color:#438aff}
+.hero{background:linear-gradient(135deg,#101c30,#185cc4);color:white;padding:30px 20px;border-radius:0 0 24px 24px}
+h1{font-size:30px;margin:0 0 10px}
+p{line-height:1.5}
+input{width:100%;padding:15px;border:1px solid #ccd5e3;border-radius:12px;font-size:16px}
+main{max-width:900px;margin:auto;padding:18px}
+.tabs{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+button{border:1px solid #ccd5e3;background:white;color:#17243b;padding:12px 18px;border-radius:12px;font-size:15px;cursor:pointer}
+button.active{background:#1764ce;color:white;border-color:#1764ce}
+#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.app{background:white;border:1px solid #dce3ee;border-radius:16px;padding:18px}
+.app h3{margin:0 0 8px}
+.download{display:block;background:#1764ce;color:white;text-align:center;padding:12px;border-radius:10px;text-decoration:none}
+footer{text-align:center;padding:25px;color:#62718a}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">App<span>Kota</span></div>
+</header>
+<section class="hero">
+<h1>O teu portal de aplicativos.</h1>
+<p>Aplicações para Android e Windows num só lugar.</p>
+<input id="pesquisa" placeholder="Pesquisar aplicativo...">
+</section>
+<main>
+<div class="tabs">
+<button class="active" data-sistema="Todos">Todos</button>
+<button data-sistema="Android">Android</button>
+<button data-sistema="Windows">Windows</button>
+</div>
+<h2>Catálogo de aplicativos</h2>
+<div id="catalogo"></div>
+</main>
+<footer>© AppKota</footer>
+<script>
+const aplicativos = [
+];
+let sistema = "Todos";
+const catalogo = document.getElementById("catalogo");
+const pesquisa = document.getElementById("pesquisa");
+function mostrar(){
+  catalogo.replaceChildren();
+  const lista = aplicativos.filter(a =>
+    (sistema === "Todos" || a.sistema === sistema) &&
+    a.nome.toLowerCase().includes(pesquisa.value.toLowerCase())
+  );
+  if(!lista.length){
+    const aviso = document.createElement("p");
+    aviso.textContent = "Nenhum aplicativo disponível nesta selecção.";
+    catalogo.appendChild(aviso);
+  }
+  lista.forEach(a => {
+    const card = document.createElement("article");
+    card.className = "app";
+    const titulo = document.createElement("h3");
+    titulo.textContent = a.nome;
+    const info = document.createElement("p");
+    info.textContent = a.sistema + " · " + a.categoria;
+    const link = document.createElement("a");
+    link.className = "download";
+    link.href = a.ficheiro;
+    link.textContent = "Descarregar";
+    card.append(titulo,info,link);
+    catalogo.appendChild(card);
+  });
+}
+document.querySelectorAll("[data-sistema]").forEach(b => {
+  b.onclick = () => {
+    sistema = b.dataset.sistema;
+    document.querySelectorAll("[data-sistema]").forEach(x =>
+      x.classList.toggle("active", x === b)
+    );
+    mostrar();
+  };
+});
+pesquisa.addEventListener("input",mostrar);
+mostrar();
+</script>
+</body>
+</html>
