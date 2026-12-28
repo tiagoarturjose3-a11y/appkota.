@@ -92,18 +92,18 @@ width:38px;height:38px;font-size:17px;cursor:pointer
 footer{text-align:center;padding:35px;color:#788397}
 .hidden{display:none!important}
 @media(max-width:600px){
- body{padding-bottom:180px}
- .container{padding:17px}
- .hero h1{font-size:25px}
- .catalogo,.music-list{grid-template-columns:1fr}
- .player{padding:10px 12px}
- .player-main{gap:9px}
- .player-cover{width:48px;height:48px;min-width:48px;font-size:22px}
- .player-controls{gap:5px}
- .player-controls button{width:34px;height:34px;font-size:15px}
- .player-controls button.main-play{width:40px;height:40px}
- .player-info strong{font-size:13px}
- .player-info small{font-size:11px}
+body{padding-bottom:180px}
+.container{padding:17px}
+.hero h1{font-size:25px}
+.catalogo,.music-list{grid-template-columns:1fr}
+.player{padding:10px 12px}
+.player-main{gap:9px}
+.player-cover{width:48px;height:48px;min-width:48px;font-size:22px}
+.player-controls{gap:5px}
+.player-controls button{width:34px;height:34px;font-size:15px}
+.player-controls button.main-play{width:40px;height:40px}
+.player-info strong{font-size:13px}
+.player-info small{font-size:11px}
 }
 </style>
 </head>
@@ -188,55 +188,7 @@ const aplicativos = [
 {nome:"GIMP",sistema:"Windows",categoria:"Design",descricao:"Editor de fotografias e imagens.",ficheiro:"https://www.gimp.org/downloads/"}
 ];
 
-// BIBLIOTECA MUSICAL
-
-const musicas = [
-{
-titulo:"1. Anna",
-artista:"Biblioteca angolana",
-categoria:"Angolanas",
-formato:"MP3",
-capa:"cover-anna",
-icone:"🌅",
-url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Angolanas/1.Anna.mp3"
-},
-{
-titulo:"Bofas da Cara",
-artista:"Beatoven feat. Laton Cordeiro, T-Rex & Kelson Most Wanted",
-categoria:"Angolanas",
-formato:"M4A",
-capa:"cover-beatoven",
-icone:"🔥",
-url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Angolanas/Beatoven%20-%20Bofas%20da%20Cara%20Ft.%20Laton%20Cordeiro,%20T-Rex%20&%20Kelson%20Most%20Wanted%20(Official%20Video).m4a"
-},
-{
-titulo:"Burning Bridges",
-artista:"Drake",
-categoria:"Internacionais",
-formato:"M4A",
-capa:"cover-drake",
-icone:"🌉",
-url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Internacionais/Drake%20-%20Burning%20Bridges.m4a"
-},
-{
-titulo:"One Dance",
-artista:"Drake feat. Wizkid & Kyla",
-categoria:"Internacionais",
-formato:"M4A",
-capa:"cover-dance",
-icone:"🌍",
-url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Internacionais/Drake%20-%20One%20Dance%20(Lyrics)%20ft.%20Wizkid%20&%20Kyla.m4a"
-},
-{
-titulo:"All My Life",
-artista:"Lil Durk feat. J. Cole",
-categoria:"Internacionais",
-formato:"OPUS",
-capa:"cover-lildurk",
-icone:"🎤",
-url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Internacionais/Lil%20Durk%20-%20All%20My%20Life%20ft.%20J.%20Cole.opus"
-}
-];
+// ELEMENTOS PRINCIPAIS
 
 const catalogo=document.getElementById("catalogo");
 const pesquisa=document.getElementById("pesquisa");
@@ -246,9 +198,67 @@ const audio=document.getElementById("audioPlayer");
 let sistema="Todos";
 let genero="Todas";
 let musicaAtual=-1;
+let musicas=[];
+
+// BIBLIOTECA MUSICAL DO SUPABASE
+
+const MUSIC_LIBRARY_URL =
+"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/music-library.json";
+
+async function carregarBiblioteca(){
+
+musicList.innerHTML='<div class="empty">A carregar músicas...</div>';
+
+try{
+
+const resposta=await fetch(MUSIC_LIBRARY_URL+"?t="+Date.now());
+
+if(!resposta.ok){
+throw new Error("Não foi possível carregar o catálogo.");
+}
+
+const dados=await resposta.json();
+
+if(!Array.isArray(dados.tracks)){
+throw new Error("O catálogo não contém uma lista válida de músicas.");
+}
+
+musicas=dados.tracks
+.filter(m=>{
+const l=(m.license||"").toUpperCase().trim();
+return /^CC BY(?: 4\.0| 3\.0)?$/.test(l)||/^CC0(?: 1\.0)?$/.test(l);
+})
+.filter(m=>m.id&&m.title&&m.artist&&m.file)
+.map(m=>({
+titulo:m.title,
+artista:m.artist,
+categoria:m.category||"Internacionais",
+formato:m.format||"MP3",
+capa:m.cover||"",
+icone:"🎵",
+url:m.file.startsWith("https://")?m.file:
+"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/"+
+m.file.split("/").map(encodeURIComponent).join("/")
+}));
+
+mostrarMusicas();
+
+}catch(erro){
+
+console.error("Erro na biblioteca:",erro);
+musicas=[];
+musicList.innerHTML='<div class="empty">Erro ao carregar a biblioteca musical. Verifica o catálogo no Supabase.</div>';
+
+}
+
+}
+
+// MOSTRAR APLICATIVOS
 
 function mostrarAplicativos(){
+
 catalogo.innerHTML="";
+
 let termo=pesquisa.value.toLowerCase().trim();
 
 let resultados=aplicativos.filter(app=>{
@@ -262,6 +272,7 @@ return;
 }
 
 resultados.forEach(app=>{
+
 let card=document.createElement("article");
 card.className="app-card";
 
@@ -285,28 +296,46 @@ a.textContent=app.nome==="NewPipe"?"Descarregar APK":"Obter aplicativo";
 
 card.append(h,tags,p,a);
 catalogo.appendChild(card);
+
 });
+
 }
 
+// MOSTRAR MÚSICAS
+
 function mostrarMusicas(){
+
 musicList.innerHTML="";
+
 let termo=pesquisa.value.toLowerCase().trim();
 
 let lista=musicas.map((m,i)=>({...m,index:i})).filter(m=>{
+
 let categoriaOK=genero==="Todas"||m.categoria===genero;
 let pesquisaOK=(m.titulo+" "+m.artista+" "+m.categoria).toLowerCase().includes(termo);
+
 return categoriaOK&&pesquisaOK;
+
 });
 
 if(!lista.length){
-musicList.innerHTML='<div class="empty">Nenhuma música encontrada.</div>';
+
+musicList.innerHTML=musicas.length===0
+?'<div class="empty">Ainda não existem músicas disponíveis.</div>'
+:'<div class="empty">Nenhuma música encontrada.</div>';
+
 return;
+
 }
 
 lista.forEach(m=>{
+
 let card=document.createElement("article");
 card.className="music-card";
-if(musicaAtual===m.index)card.classList.add("playing");
+
+if(musicaAtual===m.index){
+card.classList.add("playing");
+}
 
 let cover=document.createElement("div");
 cover.className="music-cover "+m.capa;
@@ -338,21 +367,30 @@ tag.className="tag";
 tag.textContent=m.categoria+" · "+m.formato;
 
 let btn=document.createElement("button");
-btn.textContent=musicaAtual===m.index&&!audio.paused?"⏸ A tocar":"▶ Reproduzir";
+btn.textContent=musicaAtual===m.index&&!audio.paused
+?"⏸ A tocar":"▶ Reproduzir";
+
 btn.onclick=()=>{
+
 if(musicaAtual===m.index){
 alternarReproducao();
 }else{
 tocarMusica(m.index);
 }
+
 };
 
 card.append(cover,h,p,tag,btn);
 musicList.appendChild(card);
+
 });
+
 }
 
+// NAVEGAÇÃO
+
 function abrirSecao(secao){
+
 const apps=secao==="apps";
 
 document.getElementById("appsSection").classList.toggle("hidden",!apps);
@@ -370,12 +408,24 @@ apps?"Aplicações para Android e Windows num só lugar.":"Música angolana e in
 pesquisa.placeholder=apps?"Pesquisar aplicativo...":"Pesquisar música ou artista...";
 pesquisa.value="";
 
-if(apps)mostrarAplicativos();
-else mostrarMusicas();
+if(apps){
+mostrarAplicativos();
+}else{
+mostrarMusicas();
 }
 
+}
+
+// REPRODUZIR MÚSICA
+
 function tocarMusica(index){
+
+if(!musicas.length||!musicas[index]){
+return;
+}
+
 musicaAtual=index;
+
 let m=musicas[index];
 
 audio.pause();
@@ -390,55 +440,99 @@ playerCover.className="player-cover "+m.capa;
 playerCover.textContent=m.icone;
 
 document.getElementById("playButton").textContent="▶";
+
 mostrarMusicas();
 
 audio.play().then(()=>{
+
 document.getElementById("playButton").textContent="⏸";
 mostrarMusicas();
+
 }).catch(()=>{
+
 document.getElementById("currentArtist").textContent="Não foi possível reproduzir este ficheiro.";
 document.getElementById("playButton").textContent="▶";
 mostrarMusicas();
+
 });
+
 }
 
+// PAUSAR E CONTINUAR
+
 function alternarReproducao(){
+
+if(!musicas.length){
+return;
+}
+
 if(musicaAtual===-1){
 tocarMusica(0);
 return;
 }
 
 if(audio.paused){
+
 audio.play().then(()=>{
 document.getElementById("playButton").textContent="⏸";
 }).catch(()=>{
 document.getElementById("playButton").textContent="▶";
 });
+
 }else{
+
 audio.pause();
+
 }
+
 }
+
+// PRÓXIMA MÚSICA
 
 function proxima(){
+
+if(!musicas.length)return;
+
 tocarMusica((musicaAtual+1)%musicas.length);
+
 }
+
+// MÚSICA ANTERIOR
 
 function anterior(){
+
+if(!musicas.length)return;
+
 tocarMusica((musicaAtual-1+musicas.length)%musicas.length);
+
 }
 
+// FIM DA REPRODUÇÃO
+
 audio.addEventListener("ended",()=>{
-if(musicaAtual<musicas.length-1)proxima();
-else{
+
+if(musicaAtual<musicas.length-1){
+
+proxima();
+
+}else{
+
 musicaAtual=-1;
+
 document.getElementById("playButton").textContent="▶";
 document.getElementById("currentTitle").textContent="AppKota Music";
 document.getElementById("currentArtist").textContent="Fim da lista de reprodução";
+
 document.getElementById("playerCover").className="player-cover";
 document.getElementById("playerCover").textContent="🎵";
+
 mostrarMusicas();
+
 }
+
 });
+
+// EVENTOS DO PLAYER
 
 audio.addEventListener("play",()=>{
 document.getElementById("playButton").textContent="⏸";
@@ -450,35 +544,61 @@ document.getElementById("playButton").textContent="▶";
 mostrarMusicas();
 });
 
+// FILTROS DE APLICATIVOS
+
 document.querySelectorAll("[data-sistema]").forEach(btn=>{
+
 btn.onclick=()=>{
+
 document.querySelectorAll("[data-sistema]").forEach(b=>b.classList.remove("active"));
+
 btn.classList.add("active");
 sistema=btn.dataset.sistema;
+
 mostrarAplicativos();
+
 };
+
 });
+
+// FILTROS DE MÚSICA
 
 document.querySelectorAll("[data-genero]").forEach(btn=>{
+
 btn.onclick=()=>{
+
 document.querySelectorAll("[data-genero]").forEach(b=>b.classList.remove("active"));
+
 btn.classList.add("active");
 genero=btn.dataset.genero;
+
 mostrarMusicas();
+
 };
+
 });
 
-pesquisa.addEventListener("input", function(){
-    const appsVisiveis = !document
-        .getElementById("appsSection")
-        .classList.contains("hidden");
+// PESQUISA
 
-    if (appsVisiveis) {
-        mostrarAplicativos();
-    } else {
-        mostrarMusicas();
-    }
+pesquisa.addEventListener("input",()=>{
+
+const appsVisiveis=!document
+.getElementById("appsSection")
+.classList.contains("hidden");
+
+if(appsVisiveis){
+mostrarAplicativos();
+}else{
+mostrarMusicas();
+}
+
 });
+
+// INICIALIZAÇÃO AUTOMÁTICA
+
+mostrarAplicativos();
+carregarBiblioteca();
+
 </script>
 </body>
 </html>
