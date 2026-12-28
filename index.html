@@ -4,68 +4,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e35">
+
 <title>AppKota - Portal de Aplicativos</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#17243b}
-header{background:#101c30;color:white;padding:20px}
-.logo{font-size:28px;font-weight:bold;color:#fff}
-.logo span{color:#438aff}
-.hero{background:linear-gradient(135deg,#101c30,#185cc4);color:white;padding:30px 20px;border-radius:0 0 24px 24px}
-h1{font-size:30px;margin:0 0 10px}
-p{line-height:1.5}
-input{width:100%;padding:15px;border:1px solid #ccd5e3;border-radius:12px;font-size:16px}
-main{max-width:900px;margin:auto;padding:18px}
-.tabs{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
-button{border:1px solid #ccd5e3;background:white;color:#17243b;padding:12px 18px;border-radius:12px;font-size:15px;cursor:pointer}
-button.active{background:#1764ce;color:white;border-color:#1764ce}
-#catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.app{background:white;border:1px solid #dce3ee;border-radius:16px;padding:18px}
-.app h3{margin:0 0 8px}
-.app p{color:#62718a}
-.download{display:block;background:#1764ce;color:white;text-align:center;padding:12px;border-radius:10px;text-decoration:none}
-.download:hover{background:#104da5}
-footer{text-align:center;padding:25px;color:#62718a}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f4fa;
+  color: #17243b;
+}
+
+header {
+  background: #101e35;
+  color: white;
+  padding: 25px;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+header span {
+  color: #3988f5;
+}
+
+.hero {
+  background: linear-gradient(120deg,#102c55,#1763c7);
+  color: white;
+  padding: 35px 25px;
+  border-radius: 0 0 30px 30px;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin: 5px 0 20px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.search {
+  width: 100%;
+  padding: 17px;
+  border-radius: 14px;
+  border: 2px solid #ddd;
+  font-size: 17px;
+  margin-top: 10px;
+  outline: none;
+}
+
+.container {
+  padding: 25px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.filters button {
+  border: 1px solid #ddd;
+  background: white;
+  color: #26344a;
+  padding: 15px 23px;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #1763c7;
+  color: white;
+  border-color: #1763c7;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.app-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+  border: 1px solid #e4e9f1;
+}
+
+.app-card h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.app-card p {
+  color: #68758a;
+  line-height: 1.5;
+  min-height: 45px;
+}
+
+.tag {
+  display: inline-block;
+  background: #e8f1ff;
+  color: #1763c7;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin: 3px 4px 10px 0;
+}
+
+.download {
+  display: block;
+  text-align: center;
+  background: #1763c7;
+  color: white;
+  text-decoration: none;
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.download:hover {
+  background: #104d9f;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: #68758a;
+  grid-column: 1/-1;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 15px;
+  color: #788397;
+}
+
+@media(max-width:500px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .catalogo {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">App<span>Kota</span></div>
+  App<span>Kota</span>
 </header>
 
 <section class="hero">
-<h1>O teu portal de aplicativos.</h1>
-<p>Aplicações para Android e Windows num só lugar.</p>
-<input id="pesquisa" placeholder="Pesquisar aplicativo...">
+
+  <h1>O teu portal de aplicativos.</h1>
+
+  <p>
+    Aplicações para Android e Windows num só lugar.
+  </p>
+
+  <input
+    type="search"
+    id="pesquisa"
+    class="search"
+    placeholder="Pesquisar aplicativo..."
+  >
+
 </section>
 
-<main>
-<div class="tabs">
-<button class="active" data-sistema="Todos">Todos</button>
-<button data-sistema="Android">Android</button>
-<button data-sistema="Windows">Windows</button>
-</div>
+<main class="container">
 
-<h2>Catálogo de aplicativos</h2>
-<div id="catalogo"></div>
-<div id="detalhes" hidden></div>
+  <div class="filters">
+
+    <button class="active" data-sistema="Todos">
+      Todos
+    </button>
+
+    <button data-sistema="Android">
+      Android
+    </button>
+
+    <button data-sistema="Windows">
+      Windows
+    </button>
+
+  </div>
+
+  <h2>Catálogo de aplicativos</h2>
+
+  <div id="catalogo" class="catalogo"></div>
+
 </main>
 
-<footer>© AppKota</footer>
+<footer>
+  © AppKota
+</footer>
 
 <script>
 
-
-const 
-
 const aplicativos = [
+
   {
     nome: "VLC Media Player",
     sistema: "Android",
     categoria: "Multimédia",
     descricao: "Reproduz vídeos e músicas em vários formatos.",
-    ficheiro: "https://get.videolan.org/vlc-android/3.6.2/VLC-Android-3.6.2-arm64-v8a.apk"
+    ficheiro: "https://play.google.com/store/apps/details?id=org.videolan.vlc"
   },
+
   {
     nome: "NewPipe",
     sistema: "Android",
@@ -73,158 +241,171 @@ const aplicativos = [
     descricao: "Aplicação alternativa para reprodução de vídeos.",
     ficheiro: "https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-downloads/NewPipe_v0.29.3.apk"
   },
+
   {
     nome: "AntennaPod",
     sistema: "Android",
     categoria: "Áudio",
     descricao: "Aplicação gratuita para ouvir podcasts.",
-    ficheiro: "https://f-droid.org/repo/de.danoeh.antennapod_3130095.apk"
+    ficheiro: "https://antennapod.org/download/"
   },
+
   {
     nome: "KeePassDX",
     sistema: "Android",
     categoria: "Segurança",
     descricao: "Gestor de palavras-passe.",
-    ficheiro: "https://apt.izzysoft.de/fdroid/repo/com.kunzisoft.keepass.libre_46200.apk"
+    ficheiro: "https://github.com/Kunzisoft/KeePassDX/releases"
   },
+
   {
     nome: "Organic Maps",
     sistema: "Android",
     categoria: "Navegação",
     descricao: "Mapas e navegação offline.",
-    ficheiro: "https://github.com/organicmaps/organicmaps/releases/download/2026.12.26-2-android/OrganicMaps-26122602-web-release.apk"
+    ficheiro: "https://github.com/organicmaps/organicmaps/releases"
   },
+
   {
     nome: "VLC Media Player",
     sistema: "Windows",
     categoria: "Multimédia",
     descricao: "Leitor gratuito de áudio e vídeo.",
-    ficheiro: "https://download.videolan.org/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe"
+    ficheiro: "https://www.videolan.org/vlc/"
   },
+
   {
     nome: "LibreOffice",
     sistema: "Windows",
     categoria: "Produtividade",
-    descricao: "Pacote de escritório para documentos e apresentações.",
-    ficheiro: "https://download.documentfoundation.org/libreoffice/stable/26.8.4/win/x86_64/LibreOffice_26.8.4_Win_x86-64.msi"
+    descricao: "Pacote de escritório gratuito.",
+    ficheiro: "https://www.libreoffice.org/download/"
   },
+
   {
     nome: "7-Zip",
     sistema: "Windows",
     categoria: "Utilitários",
     descricao: "Compacta e extrai ficheiros.",
-    ficheiro: "https://www.7-zip.org/a/7z2606-x64.exe"
+    ficheiro: "https://www.7-zip.org/download.html"
   },
+
   {
     nome: "Audacity",
     sistema: "Windows",
     categoria: "Áudio",
     descricao: "Grava e edita ficheiros de áudio.",
-    ficheiro: "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi"
+    ficheiro: "https://www.audacityteam.org/download/"
   },
+
   {
     nome: "GIMP",
     sistema: "Windows",
     categoria: "Design",
-    descricao: "Editor gratuito de fotografias e imagens.",
-    ficheiro: "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.8-setup.exe"
+    descricao: "Editor de fotografias e imagens.",
+    ficheiro: "https://www.gimp.org/downloads/"
   }
+
 ];
 
-    
-    
-
 let sistema = "Todos";
+
 const catalogo = document.getElementById("catalogo");
 const pesquisa = document.getElementById("pesquisa");
 
-function mostrar(){
-  catalogo.replaceChildren();
+function mostrarAplicativos() {
 
-  const lista = aplicativos.filter(a =>
-    (sistema === "Todos" || a.sistema === sistema) &&
-    (a.nome + " " + a.categoria).toLowerCase()
-      .includes(pesquisa.value.toLowerCase())
-  );
+  catalogo.innerHTML = "";
 
-  if(!lista.length){
-    const aviso = document.createElement("p");
-    aviso.textContent = "Nenhum aplicativo disponível nesta selecção.";
-    catalogo.appendChild(aviso);
+  const termo = pesquisa.value.toLowerCase().trim();
+
+  const resultados = aplicativos.filter(app => {
+
+    const correspondeSistema =
+      sistema === "Todos" || app.sistema === sistema;
+
+    const correspondePesquisa =
+      app.nome.toLowerCase().includes(termo) ||
+      app.categoria.toLowerCase().includes(termo) ||
+      app.descricao.toLowerCase().includes(termo);
+
+    return correspondeSistema && correspondePesquisa;
+
+  });
+
+  if (resultados.length === 0) {
+
+    catalogo.innerHTML =
+      '<div class="empty">Nenhum aplicativo encontrado.</div>';
+
+    return;
   }
 
-  lista.forEach(a => {
-    const card = document.createElement("article");
-    card.className = "app";
+  resultados.forEach(app => {
+
+    const cartao = document.createElement("article");
+    cartao.className = "app-card";
 
     const titulo = document.createElement("h3");
-    titulo.textContent = a.nome;
+    titulo.textContent = app.nome;
 
-    const info = document.createElement("p");
-    info.textContent = a.sistema + " · " + a.categoria;
+    const plataforma = document.createElement("span");
+    plataforma.className = "tag";
+    plataforma.textContent = app.sistema;
+
+    const categoria = document.createElement("span");
+    categoria.className = "tag";
+    categoria.textContent = app.categoria;
 
     const descricao = document.createElement("p");
-    descricao.textContent = a.descricao || "";
+    descricao.textContent = app.descricao;
 
     const link = document.createElement("a");
     link.className = "download";
-    link.href = a.ficheiro;
-    link.textContent = "Descarregar";
-    
-const detalhesBtn = document.createElement("button");
-detalhesBtn.textContent = "Ver detalhes";
-detalhesBtn.style.width = "100%";
-detalhesBtn.style.marginTop = "10px";
+    link.href = app.ficheiro;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent =
+      app.nome === "NewPipe" ? "Descarregar APK" : "Obter aplicativo";
 
+    cartao.appendChild(titulo);
+    cartao.appendChild(plataforma);
+    cartao.appendChild(categoria);
+    cartao.appendChild(descricao);
+    cartao.appendChild(link);
 
-  detalhesBtn.onclick = () => {
-  const catalogo = document.getElementById("catalogo");
-  const detalhes = document.getElementById("detalhes");
+    catalogo.appendChild(cartao);
 
-  catalogo.style.display = "none";
-  detalhes.hidden = false;
-  detalhes.style.display = "block";
-
-  detalhes.innerHTML = `
-    <article class="app">
-      <h2>${a.nome}</h2>
-      <p><strong>Sistema:</strong> ${a.sistema}</p>
-      <p><strong>Categoria:</strong> ${a.categoria}</p>
-      <p>${a.descricao}</p>
-      <a class="download" href="${a.ficheiro}" target="_blank">
-        Descarregar
-      </a>
-      <button id="voltar" style="width:100%;margin-top:10px">
-        Voltar ao catálogo
-      </button>
-    </article>
-  `;
-
-  document.getElementById("voltar").onclick = () => {
-    detalhes.style.display = "none";
-    detalhes.hidden = true;
-    catalogo.style.display = "grid";
-  };
-}; 
-    card.append(titulo, info, descricao, link, detalhesBtn);
-    catalogo.appendChild(card);
   });
+
 }
 
-document.querySelectorAll("[data-sistema]").forEach(b => {
-  b.onclick = () => {
-    sistema = b.dataset.sistema;
+// Pesquisa
+pesquisa.addEventListener("input", mostrarAplicativos);
 
-    document.querySelectorAll("[data-sistema]").forEach(x =>
-      x.classList.toggle("active", x === b)
-    );
+// Filtros
+document.querySelectorAll(".filters button").forEach(botao => {
 
-    mostrar();
-  };
+  botao.addEventListener("click", () => {
+
+    document.querySelectorAll(".filters button").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    botao.classList.add("active");
+
+    sistema = botao.dataset.sistema;
+
+    mostrarAplicativos();
+
+  });
+
 });
 
-pesquisa.addEventListener("input", mostrar);
-mostrar();
+// Mostrar catálogo ao abrir a página
+mostrarAplicativos();
+
 </script>
+
 </body>
 </html>
