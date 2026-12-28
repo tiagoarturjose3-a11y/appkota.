@@ -164,8 +164,33 @@ function mostrar(){
     link.className = "download";
     link.href = a.ficheiro;
     link.textContent = "Descarregar";
+    
+const detalhesBtn = document.createElement("button");
+detalhesBtn.textContent = "Ver detalhes";
+detalhesBtn.style.width = "100%";
+detalhesBtn.style.marginTop = "10px";
 
-    card.append(titulo, info, descricao, link);
+detalhesBtn.onclick = () => {
+  document.getElementById("catalogo").hidden = true;
+  const detalhes = document.getElementById("detalhes");
+  detalhes.hidden = false;
+  detalhes.innerHTML = `
+    <article class="app">
+      <h2>${a.nome}</h2>
+      <p><strong>Sistema:</strong> ${a.sistema}</p>
+      <p><strong>Categoria:</strong> ${a.categoria}</p>
+      <p>${a.descricao}</p>
+      <a class="download" href="${a.ficheiro}" target="_blank">Descarregar</a>
+      <button id="voltar" style="width:100%;margin-top:10px">Voltar ao catálogo</button>
+    </article>
+  `;
+
+  document.getElementById("voltar").onclick = () => {
+    detalhes.hidden = true;
+    document.getElementById("catalogo").hidden = false;
+  };
+};
+    card.append(titulo, info, descricao, link, detalhesBtn);
     catalogo.appendChild(card);
   });
 }
