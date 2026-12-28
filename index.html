@@ -175,6 +175,10 @@ detalhesBtn.onclick = () => {
  alert("Botão de detalhes a funcionar!");
   document.getElementById("catalogo").hidden = true;
   const detalhes = document.getElementById("detalhes");
+  detalhes.style.display = "block";
+detalhes.style.background = "white";
+detalhes.style.padding = "20px";
+detalhes.style.margin = "20px";
   detalhes.hidden = false;
   detalhes.innerHTML = `
     <article class="app">
