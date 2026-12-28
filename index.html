@@ -53,15 +53,80 @@ footer{text-align:center;padding:25px;color:#62718a}
 <footer>© AppKota</footer>
 
 <script>
+
 const aplicativos = [
-    {
-        nome: "PDF de teste",
-        sistema: "Android",
-        categoria: "Documentos",
-        descricao: "Ficheiro de teste do armazenamento AppKota.",
-        ficheiro: "https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-downloads/CamScanner%2014-09-2026%2015.21.pdf"
-    }
+  {
+    nome: "VLC Media Player",
+    sistema: "Android",
+    categoria: "Multimédia",
+    descricao: "Reproduz vídeos e músicas em vários formatos.",
+    ficheiro: "https://play.google.com/store/apps/details?id=org.videolan.vlc"
+  },
+  {
+    nome: "NewPipe",
+    sistema: "Android",
+    categoria: "Vídeo",
+    descricao: "Aplicação alternativa para reprodução de vídeos.",
+    ficheiro: "https://newpipe.net/"
+  },
+  {
+    nome: "AntennaPod",
+    sistema: "Android",
+    categoria: "Áudio",
+    descricao: "Aplicação gratuita para ouvir e organizar podcasts.",
+    ficheiro: "https://antennapod.org/download/"
+  },
+  {
+    nome: "KeePassDX",
+    sistema: "Android",
+    categoria: "Segurança",
+    descricao: "Gestor de palavras-passe com base de dados encriptada.",
+    ficheiro: "https://github.com/Kunzisoft/KeePassDX/releases"
+  },
+  {
+    nome: "Organic Maps",
+    sistema: "Android",
+    categoria: "Navegação",
+    descricao: "Mapas e navegação que funcionam offline.",
+    ficheiro: "https://omaps.app/get"
+  },
+  {
+    nome: "VLC Media Player",
+    sistema: "Windows",
+    categoria: "Multimédia",
+    descricao: "Leitor gratuito de áudio e vídeo.",
+    ficheiro: "https://www.videolan.org/vlc/"
+  },
+  {
+    nome: "LibreOffice",
+    sistema: "Windows",
+    categoria: "Produtividade",
+    descricao: "Pacote de escritório para documentos e apresentações.",
+    ficheiro: "https://www.libreoffice.org/download/"
+  },
+  {
+    nome: "7-Zip",
+    sistema: "Windows",
+    categoria: "Utilitários",
+    descricao: "Compacta e extrai ficheiros.",
+    ficheiro: "https://www.7-zip.org/download.html"
+  },
+  {
+    nome: "Audacity",
+    sistema: "Windows",
+    categoria: "Áudio",
+    descricao: "Grava e edita ficheiros de áudio.",
+    ficheiro: "https://www.audacityteam.org/download/"
+  },
+  {
+    nome: "GIMP",
+    sistema: "Windows",
+    categoria: "Design",
+    descricao: "Editor gratuito de fotografias e imagens.",
+    ficheiro: "https://www.gimp.org/downloads/"
+  }
 ];
+
 
 let sistema = "Todos";
 const catalogo = document.getElementById("catalogo");
