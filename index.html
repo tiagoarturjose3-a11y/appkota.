@@ -60,14 +60,12 @@ left:-40px;bottom:-45px
 .cover-art .cover-icon{font-size:48px;display:block;margin-bottom:12px}
 .cover-art strong{font-size:21px;display:block;letter-spacing:1px}
 .cover-art small{display:block;margin-top:7px;opacity:.85}
-.cover-anna{background:linear-gradient(135deg,#a64b18,#e6a23c,#633314)}
-.cover-beatoven{background:linear-gradient(135deg,#38134f,#a02c68,#e05b48)}
-.cover-drake{background:linear-gradient(135deg,#101820,#3c5368,#1763c7)}
-.cover-dance{background:linear-gradient(135deg,#542b91,#d34b91,#f29b59)}
-.cover-lildurk{background:linear-gradient(135deg,#111827,#374151,#64748b)}
 .music-card button{border:0;background:#1763c7;color:white;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer}
 .music-card button:hover,.download:hover{background:#104d9e}
 .music-card.playing{border:2px solid #1763c7}
+.music-links{font-size:12px;line-height:1.7;color:#68758a}
+.music-links a{color:#1763c7;text-decoration:none}
+.music-links a:hover{text-decoration:underline}
 .player{
 position:fixed;bottom:0;left:0;right:0;background:#101e35;color:white;
 padding:12px 20px;box-shadow:0 -4px 15px #0003;z-index:10
@@ -145,7 +143,9 @@ body{padding-bottom:180px}
 <button data-genero="Internacionais">Internacionais 🌍</button>
 </div>
 
-<div id="musicList" class="music-list"></div>
+<div id="musicList" class="music-list">
+<div class="empty">Abre a secção Music para descobrir músicas.</div>
+</div>
 </section>
 
 </main>
@@ -199,55 +199,97 @@ let sistema="Todos";
 let genero="Todas";
 let musicaAtual=-1;
 let musicas=[];
+let musicasCarregadas=false;
+let pedidoMusica=0;
+let temporizadorPesquisa=null;
 
-// BIBLIOTECA MUSICAL DO SUPABASE
+// PESQUISA AUTOMÁTICA OPENVERSE
 
-const MUSIC_LIBRARY_URL =
-"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/music-library.json";
+async function carregarBiblioteca(termo){
 
-async function carregarBiblioteca(){
+const pedido=++pedidoMusica;
 
-musicList.innerHTML='<div class="empty">A carregar músicas...</div>';
+musicList.innerHTML='<div class="empty">🔎 A procurar músicas livres...</div>';
+
+const base={
+Todas:"music",
+Angolanas:"Angolan music",
+Internacionais:"international music"
+};
+
+const pesquisaTexto=(termo||"").trim();
+const consulta=base[genero]+(pesquisaTexto?" "+pesquisaTexto:"");
 
 try{
 
-const resposta=await fetch(MUSIC_LIBRARY_URL+"?t="+Date.now());
+const parametros=new URLSearchParams({
+q:consulta,
+category:"music",
+license:"cc0,by,pdm",
+license_type:"commercial",
+extension:"mp3",
+page_size:"20",
+filter_dead:"true"
+});
+
+const resposta=await fetch(
+"https://api.openverse.org/v1/audio/?"+parametros.toString()
+);
 
 if(!resposta.ok){
-throw new Error("Não foi possível carregar o catálogo.");
+throw new Error("Erro da API: "+resposta.status);
 }
 
 const dados=await resposta.json();
 
-if(!Array.isArray(dados.tracks)){
-throw new Error("O catálogo não contém uma lista válida de músicas.");
+if(pedido!==pedidoMusica)return;
+
+if(!Array.isArray(dados.results)){
+throw new Error("Resposta inválida da biblioteca.");
 }
 
-musicas=dados.tracks
+musicas=dados.results
 .filter(m=>{
-const l=(m.license||"").toUpperCase().trim();
-return /^CC BY(?: 4\.0| 3\.0)?$/.test(l)||/^CC0(?: 1\.0)?$/.test(l);
+return m.url &&
+["cc0","by","pdm"].includes((m.license||"").toLowerCase()) &&
+(m.filetype||"").toLowerCase()==="mp3";
 })
-.filter(m=>m.id&&m.title&&m.artist&&m.file)
 .map(m=>({
-titulo:m.title,
-artista:m.artist,
-categoria:m.category||"Internacionais",
-formato:m.format||"MP3",
-capa:m.cover||"",
+
+titulo:m.title||"Música sem título",
+artista:m.creator||"Artista desconhecido",
+categoria:m.category||"music",
+formato:"MP3",
 icone:"🎵",
-url:m.file.startsWith("https://")?m.file:
-"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/"+
-m.file.split("/").map(encodeURIComponent).join("/")
+url:m.url,
+licenca:m.license,
+versaoLicenca:m.license_version||"",
+licencaUrl:m.license_url||"",
+origem:m.foreign_landing_url||"",
+criadorUrl:m.creator_url||"",
+atribuicao:m.attribution||"",
+fonte:m.provider||"Openverse"
+
 }));
+
+musicasCarregadas=true;
+musicaAtual=-1;
 
 mostrarMusicas();
 
+if(musicas.length===0){
+musicList.innerHTML=
+'<div class="empty">Não foram encontradas músicas para esta pesquisa. Experimenta outro termo.</div>';
+}
+
 }catch(erro){
 
-console.error("Erro na biblioteca:",erro);
-musicas=[];
-musicList.innerHTML='<div class="empty">Erro ao carregar a biblioteca musical. Verifica o catálogo no Supabase.</div>';
+if(pedido!==pedidoMusica)return;
+
+console.error("AppKota Music:",erro);
+
+musicList.innerHTML=
+'<div class="empty">Não foi possível carregar músicas agora. Verifica a ligação à internet e tenta novamente.</div>';
 
 }
 
@@ -307,38 +349,22 @@ function mostrarMusicas(){
 
 musicList.innerHTML="";
 
-let termo=pesquisa.value.toLowerCase().trim();
-
-let lista=musicas.map((m,i)=>({...m,index:i})).filter(m=>{
-
-let categoriaOK=genero==="Todas"||m.categoria===genero;
-let pesquisaOK=(m.titulo+" "+m.artista+" "+m.categoria).toLowerCase().includes(termo);
-
-return categoriaOK&&pesquisaOK;
-
-});
-
-if(!lista.length){
-
-musicList.innerHTML=musicas.length===0
-?'<div class="empty">Ainda não existem músicas disponíveis.</div>'
-:'<div class="empty">Nenhuma música encontrada.</div>';
-
+if(!musicas.length){
+musicList.innerHTML='<div class="empty">Ainda não existem resultados. Pesquisa uma música.</div>';
 return;
-
 }
 
-lista.forEach(m=>{
+musicas.forEach((m,i)=>{
 
 let card=document.createElement("article");
 card.className="music-card";
 
-if(musicaAtual===m.index){
+if(musicaAtual===i){
 card.classList.add("playing");
 }
 
 let cover=document.createElement("div");
-cover.className="music-cover "+m.capa;
+cover.className="music-cover";
 
 let art=document.createElement("div");
 art.className="cover-art";
@@ -364,23 +390,44 @@ p.textContent=m.artista;
 
 let tag=document.createElement("span");
 tag.className="tag";
-tag.textContent=m.categoria+" · "+m.formato;
+tag.textContent="MP3 · Licença "+m.licenca.toUpperCase();
+
+let links=document.createElement("div");
+links.className="music-links";
+
+if(m.origem){
+let origem=document.createElement("a");
+origem.href=m.origem;
+origem.target="_blank";
+origem.rel="noopener noreferrer";
+origem.textContent="Ver música na origem";
+links.appendChild(origem);
+}
+
+if(m.licencaUrl){
+if(links.childNodes.length)links.append(" · ");
+
+let licenca=document.createElement("a");
+licenca.href=m.licencaUrl;
+licenca.target="_blank";
+licenca.rel="noopener noreferrer";
+licenca.textContent="Consultar licença";
+links.appendChild(licenca);
+}
 
 let btn=document.createElement("button");
-btn.textContent=musicaAtual===m.index&&!audio.paused
+btn.textContent=musicaAtual===i&&!audio.paused
 ?"⏸ A tocar":"▶ Reproduzir";
 
 btn.onclick=()=>{
-
-if(musicaAtual===m.index){
+if(musicaAtual===i){
 alternarReproducao();
 }else{
-tocarMusica(m.index);
+tocarMusica(i);
 }
-
 };
 
-card.append(cover,h,p,tag,btn);
+card.append(cover,h,p,tag,links,btn);
 musicList.appendChild(card);
 
 });
@@ -410,8 +457,8 @@ pesquisa.value="";
 
 if(apps){
 mostrarAplicativos();
-}else{
-mostrarMusicas();
+}else if(!musicasCarregadas){
+carregarBiblioteca("");
 }
 
 }
@@ -420,9 +467,7 @@ mostrarMusicas();
 
 function tocarMusica(index){
 
-if(!musicas.length||!musicas[index]){
-return;
-}
+if(!musicas.length||!musicas[index])return;
 
 musicaAtual=index;
 
@@ -435,10 +480,7 @@ audio.load();
 document.getElementById("currentTitle").textContent=m.titulo;
 document.getElementById("currentArtist").textContent=m.artista;
 
-let playerCover=document.getElementById("playerCover");
-playerCover.className="player-cover "+m.capa;
-playerCover.textContent=m.icone;
-
+document.getElementById("playerCover").textContent="🎵";
 document.getElementById("playButton").textContent="▶";
 
 mostrarMusicas();
@@ -450,7 +492,9 @@ mostrarMusicas();
 
 }).catch(()=>{
 
-document.getElementById("currentArtist").textContent="Não foi possível reproduzir este ficheiro.";
+document.getElementById("currentArtist").textContent=
+"Este ficheiro não está disponível para reprodução.";
+
 document.getElementById("playButton").textContent="▶";
 mostrarMusicas();
 
@@ -462,9 +506,7 @@ mostrarMusicas();
 
 function alternarReproducao(){
 
-if(!musicas.length){
-return;
-}
+if(!musicas.length)return;
 
 if(musicaAtual===-1){
 tocarMusica(0);
@@ -523,7 +565,6 @@ document.getElementById("playButton").textContent="▶";
 document.getElementById("currentTitle").textContent="AppKota Music";
 document.getElementById("currentArtist").textContent="Fim da lista de reprodução";
 
-document.getElementById("playerCover").className="player-cover";
 document.getElementById("playerCover").textContent="🎵";
 
 mostrarMusicas();
@@ -572,7 +613,7 @@ document.querySelectorAll("[data-genero]").forEach(b=>b.classList.remove("active
 btn.classList.add("active");
 genero=btn.dataset.genero;
 
-mostrarMusicas();
+carregarBiblioteca(pesquisa.value);
 
 };
 
@@ -587,17 +628,24 @@ const appsVisiveis=!document
 .classList.contains("hidden");
 
 if(appsVisiveis){
+
 mostrarAplicativos();
+
 }else{
-mostrarMusicas();
+
+clearTimeout(temporizadorPesquisa);
+
+temporizadorPesquisa=setTimeout(()=>{
+carregarBiblioteca(pesquisa.value);
+},650);
+
 }
 
 });
 
-// INICIALIZAÇÃO AUTOMÁTICA
+// INICIALIZAÇÃO
 
 mostrarAplicativos();
-carregarBiblioteca();
 
 </script>
 </body>
