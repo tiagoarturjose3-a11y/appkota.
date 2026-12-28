@@ -5,407 +5,405 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101e35">
-
-<title>AppKota - Portal de Aplicativos</title>
+<title>AppKota - Apps e Music</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f0f4fa;
-  color: #17243b;
-}
-
-header {
-  background: #101e35;
-  color: white;
-  padding: 25px;
-  font-size: 27px;
-  font-weight: bold;
-}
-
-header span {
-  color: #3988f5;
-}
-
-.hero {
-  background: linear-gradient(120deg,#102c55,#1763c7);
-  color: white;
-  padding: 35px 25px;
-  border-radius: 0 0 30px 30px;
-}
-
-.hero h1 {
-  font-size: 30px;
-  margin: 5px 0 20px;
-}
-
-.hero p {
-  font-size: 17px;
-  line-height: 1.5;
-}
-
-.search {
-  width: 100%;
-  padding: 17px;
-  border-radius: 14px;
-  border: 2px solid #ddd;
-  font-size: 17px;
-  margin-top: 10px;
-  outline: none;
-}
-
-.container {
-  padding: 25px;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 30px;
-}
-
-.filters button {
-  border: 1px solid #ddd;
-  background: white;
-  color: #26344a;
-  padding: 15px 23px;
-  border-radius: 14px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.filters button.active {
-  background: #1763c7;
-  color: white;
-  border-color: #1763c7;
-}
-
-h2 {
-  font-size: 24px;
-  margin-bottom: 20px;
-}
-
-.catalogo {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 20px;
-}
-
-.app-card {
-  background: white;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.06);
-  border: 1px solid #e4e9f1;
-}
-
-.app-card h3 {
-  margin: 0 0 12px;
-  font-size: 20px;
-}
-
-.app-card p {
-  color: #68758a;
-  line-height: 1.5;
-  min-height: 45px;
-}
-
-.tag {
-  display: inline-block;
-  background: #e8f1ff;
-  color: #1763c7;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  margin: 3px 4px 10px 0;
-}
-
-.download {
-  display: block;
-  text-align: center;
-  background: #1763c7;
-  color: white;
-  text-decoration: none;
-  padding: 13px;
-  border-radius: 10px;
-  margin-top: 15px;
-  font-weight: bold;
-}
-
-.download:hover {
-  background: #104d9f;
-}
-
-.empty {
-  text-align: center;
-  padding: 30px;
-  color: #68758a;
-  grid-column: 1/-1;
-}
-
-footer {
-  text-align: center;
-  padding: 40px 15px;
-  color: #788397;
-}
-
-@media(max-width:500px) {
-  .hero h1 {
-    font-size: 26px;
-  }
-
-  .container {
-    padding: 20px;
-  }
-
-  .catalogo {
-    grid-template-columns: 1fr;
-  }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f4fa;color:#17243b}
+header{background:#101e35;color:white;padding:20px 24px;font-size:26px;font-weight:bold}
+header span{color:#3988f5}
+nav{background:#172b49;padding:12px 20px;display:flex;gap:12px;flex-wrap:wrap}
+nav button{background:transparent;color:white;border:1px solid #50617a;padding:11px 17px;border-radius:9px;font-size:15px;cursor:pointer}
+nav button.active{background:#1763c7;border-color:#1763c7}
+.hero{background:linear-gradient(120deg,#102c55,#1763c7);color:white;padding:30px 24px;border-radius:0 0 25px 25px}
+.hero h1{font-size:29px;margin:5px 0 12px}
+.hero p{line-height:1.5}
+.search{width:100%;padding:15px;border:0;border-radius:12px;font-size:16px;margin-top:12px}
+.container{padding:24px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{background:white;border:1px solid #ddd;border-radius:10px;padding:12px 18px;cursor:pointer}
+.filters button.active{background:#1763c7;color:white}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.app-card,.music-card{background:white;border:1px solid #e4e9f1;border-radius:15px;padding:19px;box-shadow:0 3px 12px #00000008}
+.app-card h3,.music-card h3{margin:0 0 12px}
+.app-card p,.music-card p{color:#68758a;line-height:1.5}
+.tag{display:inline-block;background:#e8f1ff;color:#1763c7;padding:6px 9px;border-radius:7px;font-size:12px;margin:3px}
+.download{display:block;text-align:center;background:#1763c7;color:white;text-decoration:none;padding:13px;border-radius:9px;margin-top:15px;font-weight:bold}
+.section-title{margin:10px 0 20px}
+.music-section{display:none}
+.music-section.visible{display:block}
+.music-categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.music-categories button{border:0;padding:11px 16px;border-radius:9px;background:white;cursor:pointer}
+.music-categories button.active{background:#1763c7;color:white}
+.music-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.music-card{display:flex;flex-direction:column;gap:9px}
+.music-card .music-icon{font-size:32px}
+.music-card button{border:0;background:#1763c7;color:white;padding:12px;border-radius:9px;font-weight:bold;cursor:pointer}
+.player{position:sticky;bottom:0;background:#101e35;color:white;padding:16px 20px;box-shadow:0 -4px 15px #0002;z-index:5}
+.player-info{margin-bottom:12px}
+.player-info strong{display:block}
+.player-info small{color:#b8c6dc}
+.player-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.player-controls button{background:#1763c7;color:white;border:0;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}
+.player audio{width:100%;margin-top:12px;height:38px}
+.empty{padding:25px;text-align:center;color:#68758a}
+footer{text-align:center;padding:35px;color:#788397}
+.hidden{display:none!important}
+@media(max-width:500px){
+ .container{padding:17px}
+ .hero h1{font-size:25px}
+ .catalogo,.music-list{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  App<span>Kota</span>
-</header>
+<header>App<span>Kota</span></header>
+
+<nav>
+<button class="active" id="navApps" onclick="abrirSecao('apps')">📱 Aplicativos</button>
+<button id="navMusic" onclick="abrirSecao('music')">🎵 AppKota Music</button>
+</nav>
 
 <section class="hero">
-
-  <h1>O teu portal de aplicativos.</h1>
-
-  <p>
-    Aplicações para Android e Windows num só lugar.
-  </p>
-
-  <input
-    type="search"
-    id="pesquisa"
-    class="search"
-    placeholder="Pesquisar aplicativo..."
-  >
-
+<h1 id="heroTitle">O teu portal de aplicativos</h1>
+<p id="heroDescription">Aplicações para Android e Windows num só lugar.</p>
+<input id="pesquisa" class="search" type="search" placeholder="Pesquisar aplicativo...">
 </section>
 
 <main class="container">
 
-  <div class="filters">
+<section id="appsSection">
+<div class="filters">
+<button class="active" data-sistema="Todos">Todos</button>
+<button data-sistema="Android">Android</button>
+<button data-sistema="Windows">Windows</button>
+</div>
+<h2 class="section-title">Catálogo de aplicativos</h2>
+<div id="catalogo" class="catalogo"></div>
+</section>
 
-    <button class="active" data-sistema="Todos">
-      Todos
-    </button>
+<section id="musicSection" class="music-section">
+<h2 class="section-title">🎵 AppKota Music</h2>
+<p>Descobre música angolana e internacional.</p>
 
-    <button data-sistema="Android">
-      Android
-    </button>
+<div class="music-categories">
+<button class="active" data-genero="Todas">Todas</button>
+<button data-genero="Angolanas">Angolanas 🇦🇴</button>
+<button data-genero="Internacionais">Internacionais 🌍</button>
+</div>
 
-    <button data-sistema="Windows">
-      Windows
-    </button>
-
-  </div>
-
-  <h2>Catálogo de aplicativos</h2>
-
-  <div id="catalogo" class="catalogo"></div>
+<div id="musicList" class="music-list"></div>
+</section>
 
 </main>
 
-<footer>
-  © AppKota
-</footer>
+<div class="player">
+<div class="player-info">
+<strong id="currentTitle">AppKota Music</strong>
+<small id="currentArtist">Seleciona uma música para começar</small>
+</div>
+
+<div class="player-controls">
+<button onclick="anterior()" aria-label="Anterior">⏮</button>
+<button onclick="alternarReproducao()" id="playButton" aria-label="Reproduzir">▶</button>
+<button onclick="proxima()" aria-label="Próxima">⏭</button>
+</div>
+
+<audio id="audioPlayer" controls preload="none"></audio>
+</div>
+
+<footer>© AppKota - Angola e o mundo</footer>
 
 <script>
 
+// APLICATIVOS
+
 const aplicativos = [
-
-  {
-    nome: "VLC Media Player",
-    sistema: "Android",
-    categoria: "Multimédia",
-    descricao: "Reproduz vídeos e músicas em vários formatos.",
-    ficheiro: "https://play.google.com/store/apps/details?id=org.videolan.vlc"
-  },
-
-  {
-    nome: "NewPipe",
-    sistema: "Android",
-    categoria: "Vídeo",
-    descricao: "Aplicação alternativa para reprodução de vídeos.",
-    ficheiro: "https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-downloads/NewPipe_v0.29.3.apk"
-  },
-
-  {
-    nome: "AntennaPod",
-    sistema: "Android",
-    categoria: "Áudio",
-    descricao: "Aplicação gratuita para ouvir podcasts.",
-    ficheiro: "https://antennapod.org/download/"
-  },
-
-  {
-    nome: "KeePassDX",
-    sistema: "Android",
-    categoria: "Segurança",
-    descricao: "Gestor de palavras-passe.",
-    ficheiro: "https://github.com/Kunzisoft/KeePassDX/releases"
-  },
-
-  {
-    nome: "Organic Maps",
-    sistema: "Android",
-    categoria: "Navegação",
-    descricao: "Mapas e navegação offline.",
-    ficheiro: "https://github.com/organicmaps/organicmaps/releases"
-  },
-
-  {
-    nome: "VLC Media Player",
-    sistema: "Windows",
-    categoria: "Multimédia",
-    descricao: "Leitor gratuito de áudio e vídeo.",
-    ficheiro: "https://www.videolan.org/vlc/"
-  },
-
-  {
-    nome: "LibreOffice",
-    sistema: "Windows",
-    categoria: "Produtividade",
-    descricao: "Pacote de escritório gratuito.",
-    ficheiro: "https://www.libreoffice.org/download/"
-  },
-
-  {
-    nome: "7-Zip",
-    sistema: "Windows",
-    categoria: "Utilitários",
-    descricao: "Compacta e extrai ficheiros.",
-    ficheiro: "https://www.7-zip.org/download.html"
-  },
-
-  {
-    nome: "Audacity",
-    sistema: "Windows",
-    categoria: "Áudio",
-    descricao: "Grava e edita ficheiros de áudio.",
-    ficheiro: "https://www.audacityteam.org/download/"
-  },
-
-  {
-    nome: "GIMP",
-    sistema: "Windows",
-    categoria: "Design",
-    descricao: "Editor de fotografias e imagens.",
-    ficheiro: "https://www.gimp.org/downloads/"
-  }
-
+{
+nome:"VLC Media Player",sistema:"Android",categoria:"Multimédia",
+descricao:"Reproduz vídeos e músicas.",
+ficheiro:"https://play.google.com/store/apps/details?id=org.videolan.vlc"
+},
+{
+nome:"NewPipe",sistema:"Android",categoria:"Vídeo",
+descricao:"Aplicação alternativa para reprodução de vídeos.",
+ficheiro:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-downloads/NewPipe_v0.29.3.apk"
+},
+{
+nome:"AntennaPod",sistema:"Android",categoria:"Áudio",
+descricao:"Aplicação para ouvir podcasts.",
+ficheiro:"https://antennapod.org/download/"
+},
+{
+nome:"KeePassDX",sistema:"Android",categoria:"Segurança",
+descricao:"Gestor de palavras-passe.",
+ficheiro:"https://github.com/Kunzisoft/KeePassDX/releases"
+},
+{
+nome:"Organic Maps",sistema:"Android",categoria:"Navegação",
+descricao:"Mapas e navegação offline.",
+ficheiro:"https://github.com/organicmaps/organicmaps/releases"
+},
+{
+nome:"VLC Media Player",sistema:"Windows",categoria:"Multimédia",
+descricao:"Leitor gratuito de áudio e vídeo.",
+ficheiro:"https://www.videolan.org/vlc/"
+},
+{
+nome:"LibreOffice",sistema:"Windows",categoria:"Produtividade",
+descricao:"Pacote de escritório gratuito.",
+ficheiro:"https://www.libreoffice.org/download/"
+},
+{
+nome:"7-Zip",sistema:"Windows",categoria:"Utilitários",
+descricao:"Compacta e extrai ficheiros.",
+ficheiro:"https://www.7-zip.org/download.html"
+},
+{
+nome:"Audacity",sistema:"Windows",categoria:"Áudio",
+descricao:"Grava e edita áudio.",
+ficheiro:"https://www.audacityteam.org/download/"
+},
+{
+nome:"GIMP",sistema:"Windows",categoria:"Design",
+descricao:"Editor de fotografias e imagens.",
+ficheiro:"https://www.gimp.org/downloads/"
+}
 ];
 
-let sistema = "Todos";
+// BIBLIOTECA MUSICAL
 
-const catalogo = document.getElementById("catalogo");
-const pesquisa = document.getElementById("pesquisa");
-
-function mostrarAplicativos() {
-
-  catalogo.innerHTML = "";
-
-  const termo = pesquisa.value.toLowerCase().trim();
-
-  const resultados = aplicativos.filter(app => {
-
-    const correspondeSistema =
-      sistema === "Todos" || app.sistema === sistema;
-
-    const correspondePesquisa =
-      app.nome.toLowerCase().includes(termo) ||
-      app.categoria.toLowerCase().includes(termo) ||
-      app.descricao.toLowerCase().includes(termo);
-
-    return correspondeSistema && correspondePesquisa;
-
-  });
-
-  if (resultados.length === 0) {
-
-    catalogo.innerHTML =
-      '<div class="empty">Nenhum aplicativo encontrado.</div>';
-
-    return;
-  }
-
-  resultados.forEach(app => {
-
-    const cartao = document.createElement("article");
-    cartao.className = "app-card";
-
-    const titulo = document.createElement("h3");
-    titulo.textContent = app.nome;
-
-    const plataforma = document.createElement("span");
-    plataforma.className = "tag";
-    plataforma.textContent = app.sistema;
-
-    const categoria = document.createElement("span");
-    categoria.className = "tag";
-    categoria.textContent = app.categoria;
-
-    const descricao = document.createElement("p");
-    descricao.textContent = app.descricao;
-
-    const link = document.createElement("a");
-    link.className = "download";
-    link.href = app.ficheiro;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent =
-      app.nome === "NewPipe" ? "Descarregar APK" : "Obter aplicativo";
-
-    cartao.appendChild(titulo);
-    cartao.appendChild(plataforma);
-    cartao.appendChild(categoria);
-    cartao.appendChild(descricao);
-    cartao.appendChild(link);
-
-    catalogo.appendChild(cartao);
-
-  });
-
+const musicas = [
+{
+titulo:"1. Anna",
+artista:"Biblioteca angolana",
+categoria:"Angolanas",
+formato:"MP3",
+url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Angolanas/1.Anna.mp3"
+},
+{
+titulo:"Bofas da Cara",
+artista:"Beatoven feat. Laton Cordeiro, T-Rex & Kelson Most Wanted",
+categoria:"Angolanas",
+formato:"M4A",
+url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Angolanas/Beatoven%20-%20Bofas%20da%20Cara%20Ft.%20Laton%20Cordeiro,%20T-Rex%20&%20Kelson%20Most%20Wanted%20(Official%20Video).m4a"
+},
+{
+titulo:"Burning Bridges",
+artista:"Drake",
+categoria:"Internacionais",
+formato:"M4A",
+url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Internacionais/Drake%20-%20Burning%20Bridges.m4a"
+},
+{
+titulo:"One Dance",
+artista:"Drake feat. Wizkid & Kyla",
+categoria:"Internacionais",
+formato:"M4A",
+url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Internacionais/Drake%20-%20One%20Dance%20(Lyrics)%20ft.%20Wizkid%20&%20Kyla.m4a"
+},
+{
+titulo:"All My Life",
+artista:"Lil Durk feat. J. Cole",
+categoria:"Internacionais",
+formato:"OPUS",
+url:"https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-music/Internacionais/Lil%20Durk%20-%20All%20My%20Life%20ft.%20J.%20Cole.opus"
 }
+];
 
-// Pesquisa
-pesquisa.addEventListener("input", mostrarAplicativos);
+const catalogo=document.getElementById("catalogo");
+const pesquisa=document.getElementById("pesquisa");
+const musicList=document.getElementById("musicList");
+const audio=document.getElementById("audioPlayer");
 
-// Filtros
-document.querySelectorAll(".filters button").forEach(botao => {
+let sistema="Todos";
+let genero="Todas";
+let musicaAtual=-1;
 
-  botao.addEventListener("click", () => {
+function mostrarAplicativos(){
+catalogo.innerHTML="";
+let termo=pesquisa.value.toLowerCase().trim();
 
-    document.querySelectorAll(".filters button").forEach(b => {
-      b.classList.remove("active");
-    });
-
-    botao.classList.add("active");
-
-    sistema = botao.dataset.sistema;
-
-    mostrarAplicativos();
-
-  });
-
+let resultados=aplicativos.filter(app=>{
+return (sistema==="Todos"||app.sistema===sistema)&&
+(app.nome+" "+app.categoria+" "+app.descricao).toLowerCase().includes(termo);
 });
 
-// Mostrar catálogo ao abrir a página
+if(!resultados.length){
+catalogo.innerHTML='<div class="empty">Nenhum aplicativo encontrado.</div>';
+return;
+}
+
+resultados.forEach(app=>{
+let card=document.createElement("article");
+card.className="app-card";
+
+let h=document.createElement("h3");
+h.textContent=app.nome;
+
+let tags=document.createElement("div");
+tags.innerHTML='<span class="tag"></span><span class="tag"></span>';
+tags.children[0].textContent=app.sistema;
+tags.children[1].textContent=app.categoria;
+
+let p=document.createElement("p");
+p.textContent=app.descricao;
+
+let a=document.createElement("a");
+a.className="download";
+a.href=app.ficheiro;
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.textContent=app.nome==="NewPipe"?"Descarregar APK":"Obter aplicativo";
+
+card.append(h,tags,p,a);
+catalogo.appendChild(card);
+});
+}
+
+function mostrarMusicas(){
+musicList.innerHTML="";
+let lista=musicas.map((m,i)=>({...m,index:i})).filter(m=>{
+return genero==="Todas"||m.categoria===genero;
+});
+
+lista.forEach(m=>{
+let card=document.createElement("article");
+card.className="music-card";
+
+let icon=document.createElement("div");
+icon.className="music-icon";
+icon.textContent="🎵";
+
+let h=document.createElement("h3");
+h.textContent=m.titulo;
+
+let p=document.createElement("p");
+p.textContent=m.artista;
+
+let tag=document.createElement("span");
+tag.className="tag";
+tag.textContent=m.categoria+" · "+m.formato;
+
+let btn=document.createElement("button");
+btn.textContent=musicaAtual===m.index&&!audio.paused?"⏸ A tocar":"▶ Reproduzir";
+btn.onclick=()=>tocarMusica(m.index);
+
+card.append(icon,h,p,tag,btn);
+musicList.appendChild(card);
+});
+}
+
+function abrirSecao(secao){
+const apps=secao==="apps";
+
+document.getElementById("appsSection").classList.toggle("hidden",!apps);
+document.getElementById("musicSection").classList.toggle("visible",!apps);
+
+document.getElementById("navApps").classList.toggle("active",apps);
+document.getElementById("navMusic").classList.toggle("active",!apps);
+
+document.getElementById("heroTitle").textContent=
+apps?"O teu portal de aplicativos":"AppKota Music - A tua música";
+
+document.getElementById("heroDescription").textContent=
+apps?"Aplicações para Android e Windows num só lugar.":"Música angolana e internacional num só lugar.";
+
+pesquisa.placeholder=apps?"Pesquisar aplicativo...":"Pesquisa musical disponível em breve...";
+pesquisa.value="";
+
+if(!apps) mostrarMusicas();
+}
+
+function tocarMusica(index){
+musicaAtual=index;
+let m=musicas[index];
+
+audio.pause();
+audio.src=m.url;
+audio.load();
+
+document.getElementById("currentTitle").textContent=m.titulo;
+document.getElementById("currentArtist").textContent=m.artista;
+document.getElementById("playButton").textContent="⏸";
+
+audio.play().then(()=>{
+document.getElementById("playButton").textContent="⏸";
+}).catch(()=>{
+document.getElementById("currentArtist").textContent="Não foi possível reproduzir. Verifica o formato ou o acesso ao ficheiro.";
+document.getElementById("playButton").textContent="▶";
+});
+
+mostrarMusicas();
+}
+
+function alternarReproducao(){
+if(musicaAtual===-1){
+tocarMusica(0);
+return;
+}
+
+if(audio.paused){
+audio.play().then(()=>{
+document.getElementById("playButton").textContent="⏸";
+}).catch(()=>{
+document.getElementById("playButton").textContent="▶";
+});
+}else{
+audio.pause();
+document.getElementById("playButton").textContent="▶";
+}
+}
+
+function proxima(){
+tocarMusica((musicaAtual+1)%musicas.length);
+}
+
+function anterior(){
+tocarMusica((musicaAtual-1+musicas.length)%musicas.length);
+}
+
+audio.addEventListener("ended",proxima);
+
+audio.addEventListener("play",()=>{
+document.getElementById("playButton").textContent="⏸";
+mostrarMusicas();
+});
+
+audio.addEventListener("pause",()=>{
+document.getElementById("playButton").textContent="▶";
+mostrarMusicas();
+});
+
+document.querySelectorAll("[data-sistema]").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll("[data-sistema]").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+sistema=btn.dataset.sistema;
 mostrarAplicativos();
+};
+});
+
+document.querySelectorAll("[data-genero]").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll("[data-genero]").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+genero=btn.dataset.genero;
+mostrarMusicas();
+};
+});
+
+pesquisa.addEventListener("input",()=>{
+if(!document.getElementById("appsSection").classList.contains("hidden")){
+mostrarAplicativos();
+}
+});
+
+mostrarAplicativos();
+mostrarMusicas();
 
 </script>
-
 </body>
 </html>
