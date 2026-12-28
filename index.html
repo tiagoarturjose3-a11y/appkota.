@@ -18,6 +18,7 @@ nav button,.filter button{border:0;border-radius:9px;padding:11px 17px;backgroun
 nav button.active,.filter button.active{background:#21c58b;color:#061b16}
 main{max-width:1100px;margin:auto;padding:22px 16px 50px}
 h1{font-size:25px;margin:8px 0}
+h2{font-size:21px}
 .subtitle{color:#aab6d2;line-height:1.5}
 .section{display:none}
 .section.active{display:block}
@@ -26,6 +27,9 @@ h1{font-size:25px;margin:8px 0}
 .app-card h2{margin:0 0 8px}
 .app-card p{color:#b5c2dd;margin:0 0 14px}
 .download{display:inline-block;background:#21c58b;color:#061b16;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:bold}
+.hero-music{padding:22px;border-radius:17px;background:linear-gradient(120deg,#174c45,#192a51);margin:20px 0}
+.hero-music h2{margin:0 0 8px}
+.hero-music p{color:#d2e9e2;margin:0}
 .music-tools{margin:22px 0}
 .search,.genre-select{width:100%;padding:15px;border-radius:11px;border:1px solid #344566;background:#17223b;color:white;font-size:15px;outline:none}
 .genre-select{margin-top:12px}
@@ -76,7 +80,6 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
 </nav>
 
 <main>
-
 <section id="appsSection" class="section active">
  <h1>Aplicativos</h1>
  <p class="subtitle">Encontra e descarrega aplicações para o teu telemóvel.</p>
@@ -97,7 +100,12 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
 
 <section id="musicSection" class="section">
  <h1>AppKota Music 🎵</h1>
- <p class="subtitle">A tua biblioteca de música angolana e internacional.</p>
+ <p class="subtitle">Música angolana e internacional num só lugar.</p>
+
+ <div class="hero-music">
+  <h2>🎶 A música é nossa!</h2>
+  <p>Descobre novos sons, encontra os teus artistas favoritos e desfruta da música.</p>
+ </div>
 
  <div class="music-tools">
   <input id="searchInput" class="search" type="search"
@@ -124,29 +132,29 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
   <h3>🎧 Leitor AppKota</h3>
   <div class="video" id="videoArea">
    <div style="height:100%;display:grid;place-items:center;color:#aebbd7;text-align:center;padding:20px">
-    Escolhe uma música da biblioteca para começar a ouvir.
+    Escolhe uma música da biblioteca para começar.
    </div>
   </div>
   <div class="player-info">
    <p id="nowPlaying">Nenhuma música seleccionada</p>
-   <a id="youtubeLink" class="youtube-link" href="https://www.youtube.com/"
-    target="_blank" rel="noopener" style="display:none">
+   <a id="youtubeLink" class="youtube-link"
+    href="https://www.youtube.com/" target="_blank"
+    rel="noopener" style="display:none">
     Abrir no YouTube ↗
    </a>
   </div>
  </div>
 
- <h2>Biblioteca musical</h2>
+ <h2>🔥 Biblioteca musical</h2>
  <p class="subtitle" id="resultCount"></p>
  <div class="music-grid" id="musicGrid"></div>
 
  <p class="empty" id="emptyMessage" style="display:none">
-  Não encontrámos essa música no catálogo. Pesquisa no YouTube.
+  Não encontrámos essa música no catálogo.
  </p>
  <button id="searchMore" class="listen" style="display:none"
   onclick="searchOnYouTube()">Pesquisar no YouTube ↗</button>
 </section>
-
 </main>
 
 <footer>
@@ -157,7 +165,7 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
 const songs = [
  {
   title:"Coringa",
-  artist:"Preto Show, Filho do Zua, Kelson Most Wanted e convidados",
+  artist:"Preto Show, Filho do Zua e convidados",
   category:"Angolanas",
   genre:"Rap",
   id:"hppi-7hFyWs"
@@ -170,6 +178,13 @@ const songs = [
   id:"dZBdRjL-Kl0"
  },
  {
+  title:"Semba da Banda",
+  artist:"Zé Ngola",
+  category:"Angolanas",
+  genre:"Semba",
+  id:"fQtkMSJ63pM"
+ },
+ {
   title:"Last Last",
   artist:"Burna Boy",
   category:"Internacionais",
@@ -178,7 +193,7 @@ const songs = [
  },
  {
   title:"Calm Down",
-  artist:"Rema, Selena Gomez",
+  artist:"Rema e Selena Gomez",
   category:"Internacionais",
   genre:"Afrobeat",
   id:"WcIcVapfqXw"
@@ -189,6 +204,34 @@ const songs = [
   category:"Internacionais",
   genre:"Afrobeat",
   id:"jipQpjUA_o8"
+ },
+ {
+  title:"Laho",
+  artist:"Shallipopi",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"OFtYscjjdCk"
+ },
+ {
+  title:"Baby (Is It a Crime)",
+  artist:"Rema",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"iiOHqmmjdGk"
+ },
+ {
+  title:"Update",
+  artist:"Burna Boy",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"qR8-uQ5LixE"
+ },
+ {
+  title:"Piece of My Heart",
+  artist:"Wizkid ft. Brent Faiyaz",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"zr_sTaYTCnU"
  }
 ];
 
@@ -297,6 +340,5 @@ document.querySelectorAll(".filter button").forEach(button=>{
 
 renderSongs();
 </script>
-
 </body>
 </html>
