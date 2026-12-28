@@ -15,20 +15,26 @@ header{background:linear-gradient(135deg,#101c35,#173d70);color:white;padding:25
 .logo{font-size:29px;font-weight:bold;letter-spacing:1px}
 .logo span{color:#36b5ff}
 header p{color:#d5e6ff;margin-bottom:0}
+
 nav{display:flex;justify-content:center;gap:10px;padding:15px;background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0001}
 nav button,.filter button,.quick button{
- border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer;background:#e8eef7;color:#18365c
+ border:0;border-radius:9px;padding:12px 18px;font-weight:bold;
+ cursor:pointer;background:#e8eef7;color:#18365c
 }
 nav button.active,.filter button.active{background:#1769c2;color:white}
-main{max-width:1100px;margin:25px auto;padding:0 15px 130px}
+
+main{max-width:1100px;margin:25px auto;padding:0 15px 50px}
 .hero{background:linear-gradient(135deg,#1769c2,#102b50);color:white;border-radius:16px;padding:25px;margin-bottom:22px}
 .hero h1{margin:0 0 10px;font-size:25px}
 .hero p{margin:0;color:#e2edff;line-height:1.5}
+
 .search{display:flex;gap:8px;margin:20px 0}
 .search input{flex:1;min-width:0;padding:14px;border:1px solid #ccd5e3;border-radius:10px;font-size:15px}
 .search button,.download{
- border:0;border-radius:10px;background:#1769c2;color:white;padding:13px 18px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block
+ border:0;border-radius:10px;background:#1769c2;color:white;padding:13px 18px;
+ font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block
 }
+
 .section-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:25px 0 15px}
 .section-title h2{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
@@ -38,39 +44,35 @@ main{max-width:1100px;margin:25px auto;padding:0 15px 130px}
 .card p{color:#637086;line-height:1.5;font-size:14px}
 .meta{font-size:12px;color:#66758a;margin:12px 0}
 .download{width:100%;text-align:center}
+
 .filter,.quick{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
-.filter button,.quick button{padding:10px 15px}
-.quick button{background:#e4efff;color:#145ba7}
-.music-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.music-card{background:white;border:1px solid #e4eaf2;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #17243b0a}
-.music-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#dce6f2;display:block}
-.music-content{padding:13px}
-.music-card h3{font-size:15px;margin:0 0 7px;line-height:1.4}
-.music-card p{margin:5px 0;color:#66758a;font-size:13px}
-.music-card button{width:100%;border:0;border-radius:9px;padding:12px;background:#1769c2;color:white;font-weight:bold;margin-top:10px;cursor:pointer}
-.music-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
-.music-actions a{font-size:12px;color:#1769c2;text-decoration:none;font-weight:bold}
-.empty{background:white;padding:25px;text-align:center;border-radius:12px;color:#66758a;line-height:1.6}
-.status{font-size:12px;color:#64748b;margin:12px 0}
-.player{position:fixed;bottom:0;left:0;right:0;background:#101c35;color:white;padding:10px 15px;z-index:20;box-shadow:0 -3px 15px #0002}
-.player-inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}
-.track-info{flex:1;min-width:0}
-.track-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
-.track-info small{color:#b9cce5}
-.player button{border:0;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:17px;background:#24466f;color:white}
-.player button.play{background:#1683e8;width:45px;height:45px}
-.video-area{max-width:1100px;margin:12px auto 0;display:none}
-.video-area.visible{display:block}
-.video-area iframe{width:100%;height:190px;border:0;border-radius:10px;background:#000}
-.video-label{font-size:11px;color:#b9cce5;margin:5px 0}
+.filter button,.quick button{padding:11px 14px}
+.quick button{background:#e5efff;color:#155a9e}
+
+.music-panel{background:white;border:1px solid #e4eaf2;border-radius:15px;padding:15px;margin-top:18px}
+.music-panel h3{margin:0 0 7px}
+.music-panel p{color:#66758a;font-size:13px;line-height:1.5}
+
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#101c35;border-radius:12px;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.playlist-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.playlist-actions a{
+ display:inline-block;text-decoration:none;background:#1769c2;color:white;
+ border-radius:9px;padding:11px 14px;font-size:13px;font-weight:bold
+}
+.playlist-actions a.secondary{background:#e8eef7;color:#18365c}
+
+.music-description{font-size:13px;color:#66758a;line-height:1.5;margin-top:12px}
+.empty{background:white;padding:25px;text-align:center;border-radius:12px;color:#66758a}
+
 footer{text-align:center;padding:25px;color:#7b8798;font-size:13px}
 .hidden{display:none!important}
+
 @media(max-width:500px){
  nav button{padding:11px 14px}
- .player-inner{gap:7px}
- .track-info{max-width:43%}
  .search button{padding:12px}
- .video-area iframe{height:190px}
+ .hero h1{font-size:22px}
 }
 </style>
 </head>
@@ -91,91 +93,132 @@ footer{text-align:center;padding:25px;color:#7b8798;font-size:13px}
 
 <main>
 
+<!-- APLICATIVOS -->
+
 <section id="appsSection">
+
  <div class="hero">
   <h1>O teu portal de aplicativos</h1>
-  <p>Descobre e descarrega aplicativos para os teus dispositivos.</p>
+  <p>Descobre e descarrega aplicativos para os teus dispositivos Android.</p>
  </div>
 
  <div class="search">
-  <input id="pesquisaApps" type="search" placeholder="Pesquisar aplicativos..." oninput="mostrarAplicativos()">
+  <input id="pesquisaApps" type="search"
+   placeholder="Pesquisar aplicativos..."
+   oninput="mostrarAplicativos()">
  </div>
 
- <div class="section-title"><h2>Aplicativos disponíveis</h2></div>
+ <div class="section-title">
+  <h2>Aplicativos disponíveis</h2>
+ </div>
+
  <div id="appsList" class="grid"></div>
+
 </section>
+
+<!-- APPKOTA MUSIC -->
 
 <section id="musicSection" class="hidden">
 
  <div class="hero">
   <h1>AppKota Music 🎵</h1>
-  <p>Descobre sucessos angolanos e internacionais. Pesquisa, escolhe e ouve música directamente no AppKota.</p>
- </div>
-
- <form class="search" id="formPesquisa">
-  <input id="pesquisa" type="search" placeholder="Pesquisar música ou artista..." required>
-  <button type="submit">Pesquisar</button>
- </form>
-
- <div class="section-title"><h2>Descobrir música</h2></div>
-
- <div class="quick">
-  <button onclick="pesquisaRapida('Sucessos angolanos música oficial')">🇦🇴 Sucessos angolanos</button>
-  <button onclick="pesquisaRapida('Afrobeats hits official music videos')">Afrobeats</button>
-  <button onclick="pesquisaRapida('Top hits internacionais official music videos')">🌍 Hits internacionais</button>
-  <button onclick="pesquisaRapida('Kuduro hits angolano')">Kuduro</button>
-  <button onclick="pesquisaRapida('Amapiano hits official music videos')">Amapiano</button>
-  <button onclick="pesquisaRapida('Kizomba hits official music videos')">Kizomba</button>
- </div>
-
- <div class="filter">
-  <button class="active" onclick="pesquisaRapida('Músicas populares official music videos',this)">Todas</button>
-  <button onclick="pesquisaRapida('Sucessos angolanos videoclipes oficiais',this)">Angolanas</button>
-  <button onclick="pesquisaRapida('International music hits official music videos',this)">Internacionais</button>
+  <p>Os teus sucessos favoritos, música angolana e internacional num só lugar.</p>
  </div>
 
  <div class="section-title">
-  <h2 id="tituloResultados">Músicas em destaque</h2>
-  <span id="contador" class="meta"></span>
+  <h2>Descobre música</h2>
  </div>
 
- <div id="estadoPesquisa" class="status">Escolhe uma categoria ou pesquisa uma música.</div>
- <div id="musicList" class="music-grid">
-  <div class="empty">🎶 Descobre os teus próximos sucessos favoritos.</div>
+ <div class="quick">
+  <button onclick="selecionarPlaylist('angola')">🇦🇴 Música Angolana</button>
+  <button onclick="selecionarPlaylist('global')">🌍 Hits Internacionais</button>
  </div>
 
- <div class="music-actions">
-  <a id="abrirYouTube" href="https://www.youtube.com/results?search_query=sucessos+musicais" target="_blank" rel="noopener">Pesquisar directamente no YouTube ↗</a>
+ <div class="filter">
+  <button id="btnAngola" class="active" onclick="selecionarPlaylist('angola')">Angolanas</button>
+  <button id="btnGlobal" onclick="selecionarPlaylist('global')">Internacionais</button>
+ </div>
+
+ <div class="music-panel">
+
+  <div class="section-title">
+   <h2 id="tituloPlaylist">🇦🇴 Música Angolana</h2>
+  </div>
+
+  <p id="descricaoPlaylist" class="music-description">
+   Uma selecção de música angolana para descobrir e recordar.
+  </p>
+
+  <div class="video-frame">
+   <iframe
+    id="youtubePlaylist"
+    src="https://www.youtube-nocookie.com/embed/videoseries?list=PLO2izMYRUh2Zfb9EW9ZA6lddRi6cgS9ot"
+    title="AppKota Music"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+   </iframe>
+  </div>
+
+  <div class="playlist-actions">
+   <a id="abrirPlaylist"
+    href="https://www.youtube.com/playlist?list=PLO2izMYRUh2Zfb9EW9ZA6lddRi6cgS9ot"
+    target="_blank" rel="noopener">
+    Abrir playlist no YouTube ↗
+   </a>
+  </div>
+
+ </div>
+
+ <div class="section-title">
+  <h2>Mais música para descobrir</h2>
+ </div>
+
+ <div class="music-panel">
+  <h3>🔥 Sucessos angolanos actuais</h3>
+  <p>Descobre os lançamentos e as músicas mais populares de Angola.</p>
+  <div class="playlist-actions">
+   <a href="https://www.youtube.com/results?search_query=musicas+angolanas+mais+tocadas+2026"
+    target="_blank" rel="noopener">
+    Descobrir sucessos angolanos ↗
+   </a>
+  </div>
+ </div>
+
+ <div class="music-panel">
+  <h3>🎤 Kizomba e Semba</h3>
+  <p>Descobre música romântica, semba e os clássicos angolanos.</p>
+  <div class="playlist-actions">
+   <a href="https://www.youtube.com/results?search_query=melhores+kizomba+e+semba+angolano"
+    target="_blank" rel="noopener">
+    Explorar Kizomba e Semba ↗
+   </a>
+  </div>
+ </div>
+
+ <div class="music-panel">
+  <h3>🌍 Sucessos internacionais</h3>
+  <p>Explora os grandes êxitos internacionais e as tendências musicais.</p>
+  <div class="playlist-actions">
+   <a href="https://www.youtube.com/results?search_query=global+top+hits+official+music"
+    target="_blank" rel="noopener">
+    Explorar sucessos internacionais ↗
+   </a>
+  </div>
  </div>
 
 </section>
+
 </main>
 
-<footer>AppKota © 2026 — Aplicativos e música num só lugar.</footer>
-
-<div class="player">
- <div class="player-inner">
-  <div class="track-info">
-   <strong id="nomeMusica">Nenhuma música seleccionada</strong>
-   <small id="nomeArtista">AppKota Music</small>
-  </div>
-  <button onclick="anterior()" title="Anterior">⏮</button>
-  <button class="play" onclick="alternarReproducao()" id="botaoPlay">▶</button>
-  <button onclick="proxima()" title="Seguinte">⏭</button>
- </div>
- <div class="video-area" id="videoArea">
-  <iframe id="youtubePlayer"
-   src="about:blank"
-   title="Leitor de música AppKota"
-   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-   referrerpolicy="strict-origin-when-cross-origin"
-   allowfullscreen></iframe>
-  <div class="video-label">Reprodução através do YouTube</div>
- </div>
-</div>
+<footer>
+ AppKota © 2026 — Aplicativos e música num só lugar.
+</footer>
 
 <script>
-/* CONFIGURAÇÃO */
+
+/* CONFIGURAÇÃO DO APK */
 
 const APK_URL =
 "https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-downloads/NewPipe_v0.29.3.apk";
@@ -194,29 +237,33 @@ const aplicativos = [
 
 /* NAVEGAÇÃO */
 
-let secaoAtual="apps";
-
 function abrirSecao(secao){
- secaoAtual=secao;
- document.getElementById("appsSection").classList.toggle("hidden",secao!=="apps");
- document.getElementById("musicSection").classList.toggle("hidden",secao!=="music");
- document.getElementById("navApps").classList.toggle("active",secao==="apps");
- document.getElementById("navMusic").classList.toggle("active",secao==="music");
 
- if(secao==="music" && !musicasCarregadas){
-  musicasCarregadas=true;
-  pesquisaRapida("Sucessos angolanos videoclipes oficiais");
- }
+ document.getElementById("appsSection")
+  .classList.toggle("hidden",secao!=="apps");
+
+ document.getElementById("musicSection")
+  .classList.toggle("hidden",secao!=="music");
+
+ document.getElementById("navApps")
+  .classList.toggle("active",secao==="apps");
+
+ document.getElementById("navMusic")
+  .classList.toggle("active",secao==="music");
 }
 
 /* APLICATIVOS */
 
 function mostrarAplicativos(){
+
  const lista=document.getElementById("appsList");
- const termo=document.getElementById("pesquisaApps").value.toLowerCase().trim();
+
+ const termo=document.getElementById("pesquisaApps")
+  .value.toLowerCase().trim();
 
  const encontrados=aplicativos.filter(app=>
-  (app.nome+" "+app.sistema+" "+app.categoria).toLowerCase().includes(termo)
+  (app.nome+" "+app.sistema+" "+app.categoria)
+   .toLowerCase().includes(termo)
  );
 
  if(!encontrados.length){
@@ -229,241 +276,73 @@ function mostrarAplicativos(){
    <div class="app-icon">${app.icone}</div>
    <h3>${escapar(app.nome)}</h3>
    <p>${escapar(app.descricao)}</p>
-   <div class="meta">${escapar(app.sistema)} · ${escapar(app.categoria)} · Versão ${escapar(app.versao)}</div>
-   <a class="download" href="${app.ficheiro}" download>Descarregar APK</a>
-  </article>
- `).join("");
-}
-
-/* APPKOTA MUSIC */
-
-let musicas=[];
-let musicaAtual=-1;
-let musicasCarregadas=false;
-let pedidoMusica=0;
-let servidorAtual="";
-let videoEmReproducao=false;
-
-const musicList=document.getElementById("musicList");
-const pesquisa=document.getElementById("pesquisa");
-const youtubePlayer=document.getElementById("youtubePlayer");
-
-/* Instâncias públicas de Invidious.
-   Podem mudar de disponibilidade. */
-
-const servidores=[
- "https://inv.nadeko.net",
- "https://invidious.nerdvpn.de",
- "https://yt.chocolatemoo53.com",
- "https://invidious.tiekoetter.com"
-];
-
-async function pesquisarNoServidor(termo,servidor){
- const url=servidor+"/api/v1/search?"+
-  new URLSearchParams({
-   q:termo,
-   type:"video",
-   sort_by:"view_count",
-   region:"AO",
-   page:"1"
-  });
-
- const resposta=await fetch(url,{headers:{"Accept":"application/json"}});
- if(!resposta.ok)throw new Error("Servidor indisponível");
-
- const dados=await resposta.json();
- if(!Array.isArray(dados))throw new Error("Resposta inválida");
-
- return dados.filter(item=>
-  item.type==="video" && item.videoId
- );
-}
-
-async function carregarMusicas(termo){
- const pedido=++pedidoMusica;
- const consulta=(termo||"").trim();
-
- if(!consulta)return;
-
- document.getElementById("tituloResultados").textContent="Resultados da pesquisa";
- document.getElementById("estadoPesquisa").textContent="A procurar músicas...";
- document.getElementById("contador").textContent="";
- musicList.innerHTML='<div class="empty">🔎 A pesquisar no catálogo musical...</div>';
-
- document.getElementById("abrirYouTube").href=
-  "https://www.youtube.com/results?search_query="+encodeURIComponent(consulta);
-
- let resultados=null;
- let servidorEncontrado="";
-
- for(const servidor of servidores){
-  if(pedido!==pedidoMusica)return;
-
-  try{
-   const dados=await Promise.race([
-    pesquisarNoServidor(consulta,servidor),
-    new Promise((_,reject)=>setTimeout(()=>reject(new Error("Tempo esgotado")),9000))
-   ]);
-
-   if(dados.length){
-    resultados=dados;
-    servidorEncontrado=servidor;
-    break;
-   }
-  }catch(erro){
-   continue;
-  }
- }
-
- if(pedido!==pedidoMusica)return;
-
- if(!resultados){
-  document.getElementById("estadoPesquisa").textContent=
-   "A pesquisa automática está temporariamente indisponível.";
-  musicList.innerHTML=`
-   <div class="empty">
-    Não foi possível obter resultados dos servidores gratuitos neste momento.
-    <br><br>
-    Experimenta novamente ou usa a pesquisa directa do YouTube.
-    <br><br>
-    <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(consulta)}"
-       target="_blank" rel="noopener">Abrir resultados no YouTube ↗</a>
-   </div>`;
-  document.getElementById("contador").textContent="0 resultados";
-  return;
- }
-
- servidorAtual=servidorEncontrado;
-
- musicas=resultados.map(item=>({
-  id:item.videoId,
-  titulo:item.title||"Vídeo sem título",
-  artista:item.author||"Artista desconhecido",
-  visualizacoes:item.viewCount||0,
-  duracao:item.lengthSeconds||0,
-  miniatura:"https://i.ytimg.com/vi/"+item.videoId+"/hqdefault.jpg"
- }));
-
- musicaAtual=-1;
- document.getElementById("contador").textContent=musicas.length+" resultados";
- document.getElementById("estadoPesquisa").textContent=
-  "Resultados encontrados. Escolhe uma música para ouvir.";
- mostrarMusicas();
-}
-
-/* RESULTADOS */
-
-function mostrarMusicas(){
- if(!musicas.length){
-  musicList.innerHTML='<div class="empty">Nenhuma música encontrada.</div>';
-  return;
- }
-
- musicList.innerHTML=musicas.map((m,i)=>`
-  <article class="music-card">
-   <img src="${m.miniatura}" alt="Capa do vídeo" loading="lazy"
-    onerror="this.src='https://placehold.co/480x270/173d70/ffffff?text=AppKota+Music'">
-   <div class="music-content">
-    <h3>${escapar(m.titulo)}</h3>
-    <p>Artista/canal: ${escapar(m.artista)}</p>
-    <p>${formatarDuracao(m.duracao)} · ${formatarVisualizacoes(m.visualizacoes)} visualizações</p>
-    <button onclick="tocarMusica(${i})">▶ Ouvir no AppKota</button>
+   <div class="meta">
+    ${escapar(app.sistema)} · ${escapar(app.categoria)}
+    · Versão ${escapar(app.versao)}
    </div>
+   <a class="download" href="${app.ficheiro}" target="_blank" rel="noopener">
+    Descarregar APK
+   </a>
   </article>
  `).join("");
+
 }
 
-/* PESQUISA */
+/* PLAYLISTS */
 
-document.getElementById("formPesquisa").addEventListener("submit",function(e){
- e.preventDefault();
- carregarMusicas(pesquisa.value);
-});
+const playlists={
 
-function pesquisaRapida(termo,botao){
- if(botao){
-  document.querySelectorAll(".filter button").forEach(b=>b.classList.remove("active"));
-  botao.classList.add("active");
- }
- pesquisa.value=termo;
- carregarMusicas(termo);
-}
+ angola:{
+  titulo:"🇦🇴 Música Angolana",
+  descricao:"Uma selecção de música angolana, com semba, clássicos e outros ritmos nacionais.",
+  id:"PLO2izMYRUh2Zfb9EW9ZA6lddRi6cgS9ot",
+  url:"https://www.youtube.com/playlist?list=PLO2izMYRUh2Zfb9EW9ZA6lddRi6cgS9ot"
+ },
 
-/* LEITOR YOUTUBE */
-
-function tocarMusica(indice){
- if(indice<0||indice>=musicas.length)return;
-
- musicaAtual=indice;
- const musica=musicas[indice];
-
- document.getElementById("nomeMusica").textContent=musica.titulo;
- document.getElementById("nomeArtista").textContent=musica.artista;
-
- youtubePlayer.src=
-  "https://www.youtube-nocookie.com/embed/"+musica.id+
-  "?autoplay=1&rel=0&playsinline=1";
-
- document.getElementById("videoArea").classList.add("visible");
- document.getElementById("botaoPlay").textContent="Ⅱ";
- videoEmReproducao=true;
-
- document.getElementById("videoArea").scrollIntoView({
-  behavior:"smooth",
-  block:"nearest"
- });
-}
-
-function alternarReproducao(){
- if(musicaAtual<0){
-  if(musicas.length)tocarMusica(0);
-  else pesquisaRapida("Sucessos angolanos videoclipes oficiais");
-  return;
+ global:{
+  titulo:"🌍 Hits Internacionais",
+  descricao:"Uma selecção de sucessos internacionais e tendências musicais globais.",
+  id:"PLTk2tPVnqc5kJ5Nq7Mz3SzY7KBKYD-jAq",
+  url:"https://www.youtube.com/playlist?list=PLTk2tPVnqc5kJ5Nq7Mz3SzY7KBKYD-jAq"
  }
 
- if(videoEmReproducao){
-  youtubePlayer.contentWindow.postMessage(
-   '{"event":"command","func":"pauseVideo","args":""}',"*"
-  );
-  videoEmReproducao=false;
-  document.getElementById("botaoPlay").textContent="▶";
- }else{
-  youtubePlayer.contentWindow.postMessage(
-   '{"event":"command","func":"playVideo","args":""}',"*"
-  );
-  videoEmReproducao=true;
-  document.getElementById("botaoPlay").textContent="Ⅱ";
- }
+};
+
+/* SELECCIONAR PLAYLIST */
+
+function selecionarPlaylist(tipo){
+
+ const playlist=playlists[tipo];
+
+ if(!playlist)return;
+
+ document.getElementById("tituloPlaylist").textContent=playlist.titulo;
+
+ document.getElementById("descricaoPlaylist").textContent=playlist.descricao;
+
+ document.getElementById("youtubePlaylist").src=
+  "https://www.youtube-nocookie.com/embed/videoseries?list="+playlist.id;
+
+ document.getElementById("abrirPlaylist").href=playlist.url;
+
+ document.getElementById("btnAngola").classList.toggle("active",tipo==="angola");
+
+ document.getElementById("btnGlobal").classList.toggle("active",tipo==="global");
+
 }
 
-function proxima(){
- if(!musicas.length)return;
- tocarMusica((musicaAtual+1)%musicas.length);
-}
-
-function anterior(){
- if(!musicas.length)return;
- tocarMusica(musicaAtual<=0?musicas.length-1:musicaAtual-1);
-}
-
-/* FORMATAÇÃO */
+/* SEGURANÇA */
 
 function escapar(valor){
+
  return String(valor).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
-}
 
-function formatarDuracao(segundos){
- if(!segundos)return "Duração não indicada";
- const min=Math.floor(segundos/60);
- const seg=segundos%60;
- return min+":"+String(seg).padStart(2,"0");
-}
-
-function formatarVisualizacoes(valor){
- if(!valor)return "Visualizações não indicadas";
- return Number(valor).toLocaleString("pt-PT");
 }
 
 /* INICIALIZAÇÃO */
@@ -471,5 +350,6 @@ function formatarVisualizacoes(valor){
 mostrarAplicativos();
 
 </script>
+
 </body>
 </html>
