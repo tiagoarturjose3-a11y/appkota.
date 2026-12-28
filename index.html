@@ -10,11 +10,11 @@
 body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f5f7ff}
 header{padding:25px 18px;background:linear-gradient(135deg,#111b38,#202d58)}
 .header-inner{max-width:1100px;margin:auto}
-.logo{font-size:30px;font-weight:900;color:#fff}
+.logo{font-size:30px;font-weight:900}
 .logo span{color:#35d49a}
 header p{color:#bdc9e7;margin:8px 0 0}
 nav{display:flex;gap:10px;padding:12px 18px;background:#11182c;position:sticky;top:0;z-index:10}
-nav button,.filter button{border:0;border-radius:9px;padding:11px 17px;background:#26324e;color:#fff;font-weight:bold;cursor:pointer}
+nav button,.filter button{border:0;border-radius:9px;padding:11px 17px;background:#26324e;color:white;font-weight:bold;cursor:pointer}
 nav button.active,.filter button.active{background:#21c58b;color:#061b16}
 main{max-width:1100px;margin:auto;padding:22px 16px 50px}
 h1{font-size:25px;margin:8px 0}
@@ -27,7 +27,8 @@ h1{font-size:25px;margin:8px 0}
 .app-card p{color:#b5c2dd;margin:0 0 14px}
 .download{display:inline-block;background:#21c58b;color:#061b16;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:bold}
 .music-tools{margin:22px 0}
-.search{width:100%;padding:15px;border-radius:11px;border:1px solid #344566;background:#17223b;color:white;font-size:16px;outline:none}
+.search,.genre-select{width:100%;padding:15px;border-radius:11px;border:1px solid #344566;background:#17223b;color:white;font-size:15px;outline:none}
+.genre-select{margin-top:12px}
 .filter{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 .filter button{font-size:13px}
 .player{background:#17223b;border:1px solid #2b3b5d;border-radius:16px;padding:14px;margin:20px 0}
@@ -42,7 +43,8 @@ h1{font-size:25px;margin:8px 0}
 .cover{width:100%;aspect-ratio:16/9;object-fit:cover;background:#26324e;display:block}
 .music-info{padding:13px}
 .music-info h3{font-size:16px;margin:0 0 6px}
-.artist{color:#aebbd7;font-size:13px;margin:0 0 13px}
+.artist{color:#aebbd7;font-size:13px;margin:0 0 9px}
+.genre-tag{display:inline-block;font-size:11px;color:#35d49a;background:#203b42;padding:5px 8px;border-radius:20px;margin-bottom:12px}
 .card-actions{display:flex;gap:7px;flex-wrap:wrap}
 .listen,.search-youtube{border:0;border-radius:8px;padding:10px 11px;font-weight:bold;cursor:pointer;font-size:12px;text-decoration:none}
 .listen{background:#21c58b;color:#061b16}
@@ -70,7 +72,7 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
 
 <nav>
  <button id="navApps" class="active" onclick="showSection('apps')">Aplicativos</button>
- <button id="navMusic" onclick="showSection('music')">AppKota Music</button>
+ <button id="navMusic" onclick="showSection('music')">AppKota Music 🎵</button>
 </nav>
 
 <main>
@@ -95,17 +97,27 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
 
 <section id="musicSection" class="section">
  <h1>AppKota Music 🎵</h1>
- <p class="subtitle">Descobre músicas angolanas e internacionais.</p>
+ <p class="subtitle">A tua biblioteca de música angolana e internacional.</p>
 
  <div class="music-tools">
   <input id="searchInput" class="search" type="search"
-   placeholder="Pesquisar música ou artista...">
+   placeholder="🔎 Pesquisar música ou artista...">
 
   <div class="filter">
    <button class="active" data-filter="Todas">Todas</button>
    <button data-filter="Angolanas">🇦🇴 Angolanas</button>
    <button data-filter="Internacionais">🌍 Internacionais</button>
   </div>
+
+  <select id="genreFilter" class="genre-select">
+   <option value="Todos">Todos os géneros</option>
+   <option value="Kuduro">Kuduro</option>
+   <option value="Kizomba">Kizomba</option>
+   <option value="Semba">Semba</option>
+   <option value="Afrobeat">Afrobeat</option>
+   <option value="Rap">Rap</option>
+   <option value="Gospel">Gospel</option>
+  </select>
  </div>
 
  <div class="player">
@@ -125,10 +137,11 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
  </div>
 
  <h2>Biblioteca musical</h2>
- <p class="subtitle" id="resultCount">A carregar músicas...</p>
+ <p class="subtitle" id="resultCount"></p>
  <div class="music-grid" id="musicGrid"></div>
+
  <p class="empty" id="emptyMessage" style="display:none">
-  Não encontrámos essa música no catálogo. Podes procurá-la directamente no YouTube.
+  Não encontrámos essa música no catálogo. Pesquisa no YouTube.
  </p>
  <button id="searchMore" class="listen" style="display:none"
   onclick="searchOnYouTube()">Pesquisar no YouTube ↗</button>
@@ -146,36 +159,42 @@ const songs = [
   title:"Coringa",
   artist:"Preto Show, Filho do Zua, Kelson Most Wanted e convidados",
   category:"Angolanas",
+  genre:"Rap",
   id:"hppi-7hFyWs"
  },
  {
   title:"Mix de Bonga",
   artist:"Bonga — Semba Angolano",
   category:"Angolanas",
+  genre:"Semba",
   id:"dZBdRjL-Kl0"
  },
  {
   title:"Last Last",
   artist:"Burna Boy",
   category:"Internacionais",
+  genre:"Afrobeat",
   id:"421w1j87fEM"
  },
  {
   title:"Calm Down",
   artist:"Rema, Selena Gomez",
   category:"Internacionais",
+  genre:"Afrobeat",
   id:"WcIcVapfqXw"
  },
  {
   title:"Essence",
   artist:"Wizkid ft. Tems",
   category:"Internacionais",
+  genre:"Afrobeat",
   id:"jipQpjUA_o8"
  }
 ];
 
-let currentFilter = "Todas";
-let currentSearch = "";
+let currentFilter="Todas";
+let currentGenre="Todos";
+let currentSearch="";
 
 function showSection(section){
  document.getElementById("appsSection").classList.toggle("active",section==="apps");
@@ -185,71 +204,85 @@ function showSection(section){
 }
 
 function renderSongs(){
- const grid = document.getElementById("musicGrid");
- const query = currentSearch.toLowerCase().trim();
+ const grid=document.getElementById("musicGrid");
+ const query=currentSearch.toLowerCase().trim();
 
- const filtered = songs.filter(song=>{
-  const categoryMatch = currentFilter==="Todas" || song.category===currentFilter;
-  const textMatch = (song.title+" "+song.artist+" "+song.category).toLowerCase().includes(query);
-  return categoryMatch && textMatch;
+ const filtered=songs.filter(song=>{
+  const categoryMatch=currentFilter==="Todas" || song.category===currentFilter;
+  const genreMatch=currentGenre==="Todos" || song.genre===currentGenre;
+  const textMatch=(song.title+" "+song.artist+" "+song.category+" "+song.genre).toLowerCase().includes(query);
+  return categoryMatch && genreMatch && textMatch;
  });
 
- grid.innerHTML = filtered.map(song=>{
-  const image = "https://i.ytimg.com/vi/"+song.id+"/hqdefault.jpg";
-  return `
-   <article class="music-card">
-    <img class="cover" src="${image}" alt="Capa de ${song.title}"
-     loading="lazy" onerror="this.style.display='none'">
-    <div class="music-info">
-     <h3>${song.title}</h3>
-     <p class="artist">${song.artist}</p>
-     <div class="card-actions">
-      <button class="listen" onclick="playSong('${song.id}','${escapeText(song.title)}','${escapeText(song.artist)}')">
-       ▶ Ouvir
-      </button>
-      <a class="search-youtube"
-       href="https://www.youtube.com/watch?v=${song.id}"
-       target="_blank" rel="noopener">YouTube ↗</a>
-     </div>
+ grid.innerHTML=filtered.map(song=>`
+  <article class="music-card">
+   <img class="cover"
+    src="https://i.ytimg.com/vi/${song.id}/hqdefault.jpg"
+    alt="Capa de ${song.title}" loading="lazy"
+    onerror="this.style.display='none'">
+   <div class="music-info">
+    <h3>${song.title}</h3>
+    <p class="artist">${song.artist}</p>
+    <span class="genre-tag">${song.genre}</span>
+    <div class="card-actions">
+     <button class="listen"
+      onclick="playSong('${song.id}','${song.title}','${song.artist}')">
+      ▶ Ouvir
+     </button>
+     <a class="search-youtube"
+      href="https://www.youtube.com/watch?v=${song.id}"
+      target="_blank" rel="noopener">YouTube ↗</a>
     </div>
-   </article>`;
- }).join("");
+   </div>
+  </article>
+ `).join("");
 
- document.getElementById("resultCount").textContent =
-  filtered.length+" música(s) no catálogo";
+ document.getElementById("resultCount").textContent=
+  filtered.length+" música(s) encontradas";
 
- const empty = filtered.length===0;
+ const empty=filtered.length===0;
  document.getElementById("emptyMessage").style.display=empty?"block":"none";
- document.getElementById("searchMore").style.display=empty && query?"inline-block":"none";
-}
-
-function escapeText(value){
- return value.replace(/&/g,"&amp;").replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+ document.getElementById("searchMore").style.display=
+  empty && query?"inline-block":"none";
 }
 
 function playSong(id,title,artist){
- document.getElementById("videoArea").innerHTML =
-  `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
-   title="${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+ document.getElementById("videoArea").innerHTML=`
+  <iframe
+   src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
+   title="${title}"
+   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
    allowfullscreen></iframe>`;
 
- document.getElementById("nowPlaying").textContent="A tocar: "+title+" — "+artist;
+ document.getElementById("nowPlaying").textContent=
+  "A tocar: "+title+" — "+artist;
 
- const link = document.getElementById("youtubeLink");
+ const link=document.getElementById("youtubeLink");
  link.href="https://www.youtube.com/watch?v="+id;
  link.style.display="inline";
- document.querySelector(".player").scrollIntoView({behavior:"smooth",block:"start"});
+
+ document.querySelector(".player").scrollIntoView({
+  behavior:"smooth",block:"start"
+ });
 }
 
 function searchOnYouTube(){
- const query = document.getElementById("searchInput").value.trim();
+ const query=document.getElementById("searchInput").value.trim();
  if(query){
-  window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(query),"_blank");
+  window.open(
+   "https://www.youtube.com/results?search_query="+encodeURIComponent(query),
+   "_blank"
+  );
  }
 }
 
 document.getElementById("searchInput").addEventListener("input",function(){
  currentSearch=this.value;
+ renderSongs();
+});
+
+document.getElementById("genreFilter").addEventListener("change",function(){
+ currentGenre=this.value;
  renderSongs();
 });
 
@@ -264,5 +297,6 @@ document.querySelectorAll(".filter button").forEach(button=>{
 
 renderSongs();
 </script>
+
 </body>
 </html>
