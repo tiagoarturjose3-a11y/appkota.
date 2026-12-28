@@ -171,30 +171,36 @@ detalhesBtn.textContent = "Ver detalhes";
 detalhesBtn.style.width = "100%";
 detalhesBtn.style.marginTop = "10px";
 
-detalhesBtn.onclick = () => {
-  document.getElementById("catalogo").hidden = true;
+
+  detalhesBtn.onclick = () => {
+  const catalogo = document.getElementById("catalogo");
   const detalhes = document.getElementById("detalhes");
-  detalhes.style.display = "block";
-detalhes.style.background = "white";
-detalhes.style.padding = "20px";
-detalhes.style.margin = "20px";
+
+  catalogo.style.display = "none";
   detalhes.hidden = false;
+  detalhes.style.display = "block";
+
   detalhes.innerHTML = `
     <article class="app">
       <h2>${a.nome}</h2>
       <p><strong>Sistema:</strong> ${a.sistema}</p>
       <p><strong>Categoria:</strong> ${a.categoria}</p>
       <p>${a.descricao}</p>
-      <a class="download" href="${a.ficheiro}" target="_blank">Descarregar</a>
-      <button id="voltar" style="width:100%;margin-top:10px">Voltar ao catálogo</button>
+      <a class="download" href="${a.ficheiro}" target="_blank">
+        Descarregar
+      </a>
+      <button id="voltar" style="width:100%;margin-top:10px">
+        Voltar ao catálogo
+      </button>
     </article>
   `;
 
   document.getElementById("voltar").onclick = () => {
+    detalhes.style.display = "none";
     detalhes.hidden = true;
-    document.getElementById("catalogo").hidden = false;
+    catalogo.style.display = "grid";
   };
-};
+}; 
     card.append(titulo, info, descricao, link, detalhesBtn);
     catalogo.appendChild(card);
   });
