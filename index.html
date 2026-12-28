@@ -468,17 +468,17 @@ mostrarMusicas();
 };
 });
 
-pesquisa.addEventListener("input",()=>{
-if(!document.getElementById("appsSection").classList.contains("hidden")){
-mostrarAplicativos();
-}else{
-mostrarMusicas();
-}
+pesquisa.addEventListener("input", function(){
+    const appsVisiveis = !document
+        .getElementById("appsSection")
+        .classList.contains("hidden");
+
+    if (appsVisiveis) {
+        mostrarAplicativos();
+    } else {
+        mostrarMusicas();
+    }
 });
-
-mostrarAplicativos();
-mostrarMusicas();
-
 </script>
 </body>
 </html>
