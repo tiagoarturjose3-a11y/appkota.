@@ -7,9 +7,15 @@
 
 <title>AppKota Music | Música Angolana e Internacional</title>
 
-<meta name="description" content="AppKota Music: descobre música angolana, internacional, gospel, kuduro, kizomba, semba, afrobeat e rap. Ouve música online.">
+<meta name="description" content="AppKota Music: descobre música angolana e internacional, artistas, kizomba, kuduro, semba, afrobeat, rap e gospel. Música, cultura e entretenimento num só lugar.">
 
+<meta name="keywords" content="música angolana, AppKota, kuduro, kizomba, semba, afrobeat, rap angolano, gospel, artistas angolanos">
+
+<meta name="author" content="AppKota Music">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#080d1b">
+
+<link rel="canonical" href="https://tiagoarturjose3-a11y.github.io/appkota./">
 
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -30,8 +36,7 @@ crossorigin="anonymous"></script>
 
 <style>
 *{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
 
 body{
  margin:0;
@@ -63,10 +68,7 @@ header{
 
 .logo span{color:#29d99b}
 
-.header-tag{
- color:#b9c8e5;
- font-size:13px;
-}
+.header-tag{color:#b9c8e5;font-size:13px}
 
 nav{
  display:flex;
@@ -102,12 +104,9 @@ main{
 }
 
 h1{font-size:27px;margin:8px 0}
-
 h2{font-size:21px}
-
 h3{line-height:1.35}
-
-p{line-height:1.5}
+p{line-height:1.6}
 
 .subtitle{color:#aebbd6;font-size:14px}
 
@@ -127,15 +126,8 @@ p{line-height:1.5}
  border:1px solid #2b3c5c;
 }
 
-.hero h1{
- font-size:32px;
- max-width:550px;
-}
-
-.hero p{
- color:#d0d9ec;
- max-width:480px;
-}
+.hero h1{font-size:32px;max-width:550px}
+.hero p{color:#d0d9ec;max-width:480px}
 
 .hero-button{
  display:inline-block;
@@ -193,7 +185,7 @@ p{line-height:1.5}
  font-weight:bold;
 }
 
-.filters button.active,.genre-button:hover{
+.filters button.active,.genre-button.active,.genre-button:hover{
  background:#21c990;
  color:#061a15;
  border-color:#21c990;
@@ -235,11 +227,7 @@ p{line-height:1.5}
 }
 
 .music-info{padding:13px}
-
-.music-info h3{
- font-size:15px;
- margin:0 0 6px;
-}
+.music-info h3{font-size:15px;margin:0 0 6px}
 
 .artist{
  color:#aebbd7;
@@ -257,11 +245,7 @@ p{line-height:1.5}
  margin-bottom:12px;
 }
 
-.card-actions{
- display:flex;
- gap:7px;
- flex-wrap:wrap;
-}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}
 
 .listen,.youtube-link{
  border:0;
@@ -273,15 +257,8 @@ p{line-height:1.5}
  cursor:pointer;
 }
 
-.listen{
- background:#21c990;
- color:#061a15;
-}
-
-.youtube-link{
- background:#293957;
- color:white;
-}
+.listen{background:#21c990;color:#061a15}
+.youtube-link{background:#293957;color:white}
 
 .player{
  background:linear-gradient(135deg,#172542,#122c36);
@@ -310,11 +287,7 @@ p{line-height:1.5}
  margin-top:13px;
 }
 
-.video iframe{
- width:100%;
- height:100%;
- border:0;
-}
+.video iframe{width:100%;height:100%;border:0}
 
 .player-info{
  margin-top:12px;
@@ -325,16 +298,9 @@ p{line-height:1.5}
  flex-wrap:wrap;
 }
 
-.player-info p{
- color:#dce5f8;
- font-size:13px;
- margin:0;
-}
+.player-info p{color:#dce5f8;font-size:13px;margin:0}
 
-.empty{
- color:#aebbd7;
- padding:20px 0;
-}
+.empty{color:#aebbd7;padding:20px 0}
 
 .ad-space{
  margin:25px 0;
@@ -343,6 +309,42 @@ p{line-height:1.5}
  color:#7584a2;
  font-size:11px;
 }
+
+.content-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:15px;
+ margin-top:17px;
+}
+
+.content-card{
+ background:#141f37;
+ border:1px solid #293958;
+ padding:18px;
+ border-radius:14px;
+}
+
+.content-card h3{margin-top:0;color:#35dca5}
+
+.content-card p{color:#c1cce0;font-size:14px}
+
+.info-section{
+ background:#141f37;
+ border:1px solid #293958;
+ border-radius:15px;
+ padding:20px;
+ margin-top:20px;
+}
+
+.info-section h2{color:#35dca5}
+
+.info-section p,.info-section li{
+ color:#c1cce0;
+ font-size:14px;
+ line-height:1.7;
+}
+
+.info-section a{color:#35dca5}
 
 .newsletter{
  margin-top:35px;
@@ -353,7 +355,6 @@ p{line-height:1.5}
 }
 
 .newsletter h2{margin-top:0}
-
 .newsletter p{color:#c3d2e8}
 
 footer{
@@ -370,30 +371,23 @@ footer strong{color:#2cdaa0}
 footer a{
  color:#36dca6;
  text-decoration:none;
+ margin:5px;
+ display:inline-block;
 }
 
+footer a:hover{text-decoration:underline}
+
 @media(max-width:550px){
-
  .logo{font-size:27px}
-
  .hero{padding:22px;min-height:220px}
-
  .hero h1{font-size:25px}
-
  .music-grid{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
  }
-
  .music-info{padding:10px}
-
  .music-info h3{font-size:13px}
-
- .listen,.youtube-link{
-  padding:9px;
-  font-size:10px;
- }
-
+ .listen,.youtube-link{padding:9px;font-size:10px}
 }
 </style>
 </head>
@@ -416,6 +410,8 @@ footer a{
  <a href="#biblioteca">Músicas</a>
  <a href="#generos">Géneros</a>
  <a href="#player">Leitor</a>
+ <a href="#cultura">Cultura</a>
+ <a href="#sobre">Sobre</a>
 </nav>
 
 <main>
@@ -424,16 +420,12 @@ footer a{
 
  <div class="hero">
   <h1>O teu mundo musical começa aqui! 🎶</h1>
-
   <p>
    Descobre músicas angolanas e internacionais.
    Encontra os teus artistas favoritos e desfruta
    dos melhores sons.
   </p>
-
-  <a href="#biblioteca" class="hero-button">
-   ▶ Explorar músicas
-  </a>
+  <a href="#biblioteca" class="hero-button">▶ Explorar músicas</a>
  </div>
 
 </section>
@@ -468,8 +460,12 @@ footer a{
   <h2>🎼 Explorar géneros</h2>
  </div>
 
+ <p class="subtitle">
+  Explora diferentes estilos musicais de Angola e do mundo.
+ </p>
+
  <div class="genre-list">
-  <button class="genre-button" onclick="selectGenre('Todos')">Todos</button>
+  <button class="genre-button active" onclick="selectGenre('Todos')">Todos</button>
   <button class="genre-button" onclick="selectGenre('Kuduro')">Kuduro</button>
   <button class="genre-button" onclick="selectGenre('Kizomba')">Kizomba</button>
   <button class="genre-button" onclick="selectGenre('Semba')">Semba</button>
@@ -502,13 +498,8 @@ footer a{
 
   <div class="player-info">
    <p id="nowPlaying">Nenhuma música seleccionada</p>
-
-   <a id="youtubeLink"
-      href="#"
-      class="youtube-link"
-      target="_blank"
-      rel="noopener"
-      style="display:none">
+   <a id="youtubeLink" href="#" class="youtube-link"
+      target="_blank" rel="noopener" style="display:none">
       Abrir no YouTube ↗
    </a>
   </div>
@@ -531,12 +522,8 @@ footer a{
 
  <div class="music-tools">
 
-  <input
-   id="searchInput"
-   class="search"
-   type="search"
-   placeholder="🔎 Pesquisar música, artista ou género..."
-  >
+  <input id="searchInput" class="search" type="search"
+   placeholder="🔎 Pesquisar música, artista ou género...">
 
   <div class="filters">
    <button class="active" data-filter="Todas">Todas</button>
@@ -559,7 +546,229 @@ footer a{
 
 </section>
 
-<!-- MAIS CONTEÚDO -->
+<!-- CONTEÚDO ORIGINAL -->
+
+<section id="cultura">
+
+ <div class="section-title">
+  <h2>🇦🇴 Música e cultura angolana</h2>
+ </div>
+
+ <p class="subtitle">
+  Conhece melhor os ritmos que representam Angola.
+ </p>
+
+ <div class="content-grid">
+
+  <article class="content-card">
+   <h3>🎶 O Semba</h3>
+   <p>
+    O semba é um dos estilos musicais mais representativos
+    de Angola. Tem raízes profundas na cultura angolana
+    e influenciou outros ritmos, incluindo a kizomba.
+   </p>
+  </article>
+
+  <article class="content-card">
+   <h3>🔥 O Kuduro</h3>
+   <p>
+    O kuduro é um género de música e dança urbana
+    que ganhou popularidade em Angola e ultrapassou
+    fronteiras. É conhecido pela energia e criatividade.
+   </p>
+  </article>
+
+  <article class="content-card">
+   <h3>❤️ A Kizomba</h3>
+   <p>
+    A kizomba combina musicalidade, dança e expressão.
+    Tornou-se conhecida internacionalmente e continua
+    a representar uma importante expressão cultural.
+   </p>
+  </article>
+
+  <article class="content-card">
+   <h3>🎤 O Rap Angolano</h3>
+   <p>
+    O rap angolano dá voz a diferentes experiências,
+    ideias e realidades sociais. Os artistas utilizam
+    a música para contar histórias e expressar criatividade.
+   </p>
+  </article>
+
+  <article class="content-card">
+   <h3>🙏 O Gospel</h3>
+   <p>
+    A música gospel tem um espaço importante na
+    expressão musical angolana, reunindo mensagens
+    de fé, esperança e inspiração.
+   </p>
+  </article>
+
+  <article class="content-card">
+   <h3>🌍 O Afrobeat</h3>
+   <p>
+    O afrobeat e os estilos contemporâneos africanos
+    aproximam artistas e públicos de diferentes países,
+    criando novas sonoridades e colaborações.
+   </p>
+  </article>
+
+ </div>
+
+</section>
+
+<!-- PUBLICIDADE -->
+
+<div class="ad-space">
+ Publicidade
+</div>
+
+<!-- SOBRE -->
+
+<section id="sobre" class="info-section">
+
+ <h2>Sobre o AppKota Music</h2>
+
+ <p>
+  O AppKota Music é um projeto digital dedicado à
+  divulgação da música, dos artistas e da cultura
+  musical angolana e internacional.
+ </p>
+
+ <p>
+  O nosso objetivo é facilitar a descoberta de músicas,
+  apresentar diferentes géneros musicais e criar um
+  espaço de entretenimento acessível através do telemóvel
+  ou computador.
+ </p>
+
+ <p>
+  Procuramos valorizar a cultura musical africana,
+  especialmente a música angolana, e aproximar os
+  ouvintes dos conteúdos musicais disponíveis online.
+ </p>
+
+</section>
+
+<!-- PRIVACIDADE -->
+
+<section id="privacidade" class="info-section">
+
+ <h2>Política de Privacidade</h2>
+
+ <p>
+  A privacidade dos visitantes é importante para o
+  AppKota Music. Esta página explica, de forma geral,
+  como os dados podem ser utilizados durante a navegação.
+ </p>
+
+ <h3>Dados e navegação</h3>
+
+ <p>
+  O AppKota utiliza o Google Analytics para compreender
+  como os visitantes utilizam o site, incluindo informações
+  estatísticas sobre visitas, páginas consultadas e
+  dispositivos utilizados.
+ </p>
+
+ <h3>Cookies e publicidade</h3>
+
+ <p>
+  O Google AdSense poderá utilizar cookies e tecnologias
+  semelhantes para apresentar anúncios e medir o seu
+  desempenho. Os fornecedores de publicidade podem
+  utilizar informações de navegação de acordo com as
+  respetivas políticas e definições de privacidade.
+ </p>
+
+ <h3>Conteúdos externos</h3>
+
+ <p>
+  O site incorpora vídeos do YouTube. Ao interagir com
+  esses conteúdos, poderão aplicar-se as políticas de
+  privacidade e os termos do YouTube e da Google.
+ </p>
+
+ <h3>Gestão de preferências</h3>
+
+ <p>
+  Os visitantes podem gerir cookies e preferências de
+  publicidade através das definições disponibilizadas
+  pelos respetivos serviços.
+ </p>
+
+ <p>
+  Para questões relacionadas com privacidade, utiliza
+  o contacto indicado nesta página.
+ </p>
+
+</section>
+
+<!-- TERMOS -->
+
+<section id="termos" class="info-section">
+
+ <h2>Termos de Utilização</h2>
+
+ <p>
+  Ao utilizar o AppKota Music, o visitante compromete-se
+  a utilizar o site de forma responsável e de acordo
+  com a legislação aplicável.
+ </p>
+
+ <h3>Conteúdos de terceiros</h3>
+
+ <p>
+  Os vídeos apresentados no AppKota Music são incorporados
+  através do YouTube. Os direitos de autor e demais direitos
+  relativos aos conteúdos pertencem aos respetivos titulares.
+ </p>
+
+ <h3>Propriedade intelectual</h3>
+
+ <p>
+  Não é permitido copiar, redistribuir ou utilizar
+  indevidamente conteúdos protegidos sem autorização
+  dos respetivos titulares.
+ </p>
+
+ <h3>Disponibilidade</h3>
+
+ <p>
+  A disponibilidade de vídeos e serviços externos pode
+  mudar sem aviso prévio. O AppKota não controla a
+  disponibilidade dos conteúdos alojados por terceiros.
+ </p>
+
+</section>
+
+<!-- CONTACTOS -->
+
+<section id="contactos" class="info-section">
+
+ <h2>Contacta o AppKota</h2>
+
+ <p>
+  Tens uma sugestão, uma dúvida, uma correção ou uma
+  proposta de colaboração? Queremos ouvir-te.
+ </p>
+
+ <p>
+  Contacto por e-mail:
+  <a href="mailto:appkota.contacto@gmail.com">
+   appkota.contacto@gmail.com
+  </a>
+ </p>
+
+ <p>
+  Para pedidos relacionados com direitos de autor,
+  indica o endereço do conteúdo e a natureza do pedido.
+ </p>
+
+</section>
+
+<!-- CHAMADA FINAL -->
 
 <section class="newsletter">
 
@@ -585,17 +794,23 @@ footer a{
 
  <p>Conecta-te aos melhores sons de Angola e do mundo.</p>
 
+ <p>Música • Cultura • Entretenimento</p>
+
  <p>
-  Música • Cultura • Entretenimento
+  <a href="#sobre">Sobre</a>
+  <a href="#privacidade">Privacidade</a>
+  <a href="#termos">Termos</a>
+  <a href="#contactos">Contactos</a>
  </p>
 
  <p>
-  © 2026 AppKota Music — Todos os direitos reservados.
+  © <span id="year"></span> AppKota Music.
+  Todos os direitos reservados.
  </p>
 
  <p>
-  Os conteúdos de vídeo são apresentados através do YouTube.
-  Os respectivos direitos pertencem aos seus titulares.
+  Os vídeos são apresentados através do YouTube.
+  Os direitos dos conteúdos pertencem aos respetivos titulares.
  </p>
 
 </footer>
@@ -746,6 +961,7 @@ function createCard(song){
  cover.alt="Capa de "+song.title;
 
  cover.onerror=function(){
+  this.onerror=null;
   this.src="https://placehold.co/400x400/17223b/35d49a?text=AppKota+Music";
  };
 
@@ -779,7 +995,7 @@ function createCard(song){
  youtube.textContent="YouTube ↗";
  youtube.href="https://www.youtube.com/watch?v="+song.id;
  youtube.target="_blank";
- youtube.rel="noopener";
+ youtube.rel="noopener noreferrer";
 
  actions.append(play,youtube);
  info.append(title,artist,genre,actions);
@@ -795,7 +1011,6 @@ function createCard(song){
 function renderFeatured(){
 
  const grid=document.getElementById("featuredGrid");
-
  grid.innerHTML="";
 
  songs.slice(0,4).forEach(song=>{
@@ -811,7 +1026,6 @@ function renderFeatured(){
 function renderSongs(){
 
  const grid=document.getElementById("musicGrid");
-
  grid.innerHTML="";
 
  const query=currentSearch.toLowerCase().trim();
@@ -874,6 +1088,8 @@ function playSong(song){
 
  iframe.allowFullscreen=true;
 
+ iframe.referrerPolicy="strict-origin-when-cross-origin";
+
  videoArea.replaceChildren(iframe);
 
  document.getElementById("nowPlaying").textContent=
@@ -882,7 +1098,6 @@ function playSong(song){
  const link=document.getElementById("youtubeLink");
 
  link.href="https://www.youtube.com/watch?v="+song.id;
-
  link.style.display="inline-block";
 
  document.getElementById("player").scrollIntoView({
@@ -900,6 +1115,14 @@ function selectGenre(genre){
 
  currentGenre=genre;
 
+ document.querySelectorAll(".genre-button").forEach(button=>{
+  button.classList.toggle(
+   "active",
+   button.textContent.trim()===genre ||
+   (genre==="Todos" && button.textContent.trim()==="Todos")
+  );
+ });
+
  document.getElementById("biblioteca").scrollIntoView({
   behavior:"smooth"
  });
@@ -916,7 +1139,6 @@ document.getElementById("searchInput")
 .addEventListener("input",function(){
 
  currentSearch=this.value;
-
  renderSongs();
 
 });
@@ -936,12 +1158,35 @@ document.querySelectorAll(".filters button")
   this.classList.add("active");
 
   currentFilter=this.dataset.filter;
-
   renderSongs();
 
  });
 
 });
+
+/* =================================
+   MENU ATIVO
+================================= */
+
+document.querySelectorAll("nav a").forEach(link=>{
+
+ link.addEventListener("click",function(){
+
+  document.querySelectorAll("nav a")
+  .forEach(a=>a.classList.remove("active"));
+
+  this.classList.add("active");
+
+ });
+
+});
+
+/* =================================
+   ANO AUTOMÁTICO
+================================= */
+
+document.getElementById("year").textContent=
+ new Date().getFullYear();
 
 /* =================================
    INICIALIZAÇÃO
