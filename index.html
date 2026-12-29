@@ -4,305 +4,953 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AppKota - Aplicativos e Música</title>
-<meta name="description" content="AppKota: descobre aplicativos, música angolana e internacional num só lugar.">
 
-<!-- GOOGLE ANALYTICS 4 -->
+<title>AppKota Music | Música Angolana e Internacional</title>
+
+<meta name="description" content="AppKota Music: descobre música angolana, internacional, gospel, kuduro, kizomba, semba, afrobeat e rap. Ouve música online.">
+
+<meta name="theme-color" content="#080d1b">
+
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+
+<!-- GOOGLE ANALYTICS -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QLXB6D9MBG"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QLXB6D9MBG');
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-QLXB6D9MBG');
 </script>
 
 <!-- GOOGLE ADSENSE -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9054501476249657"
-     crossorigin="anonymous"></script>
+<script async
+src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9054501476249657"
+crossorigin="anonymous"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f5f7ff}
-header{padding:25px 18px;background:linear-gradient(135deg,#111b38,#202d58)}
-.header-inner{max-width:1100px;margin:auto}
-.logo{font-size:30px;font-weight:900}
-.logo span{color:#35d49a}
-header p{color:#bdc9e7;margin:8px 0 0}
-nav{display:flex;gap:10px;padding:12px 18px;background:#11182c;position:sticky;top:0;z-index:10}
-nav button,.filter button{border:0;border-radius:9px;padding:11px 17px;background:#26324e;color:white;font-weight:bold;cursor:pointer}
-nav button.active,.filter button.active{background:#21c58b;color:#061b16}
-main{max-width:1100px;margin:auto;padding:22px 16px 50px}
-h1{font-size:25px;margin:8px 0}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d1b;
+ color:#f5f7ff;
+}
+
+header{
+ background:linear-gradient(135deg,#101b39,#172d55,#123d42);
+ padding:23px 17px;
+}
+
+.header-inner{
+ max-width:1150px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.logo{
+ font-size:31px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+
+.logo span{color:#29d99b}
+
+.header-tag{
+ color:#b9c8e5;
+ font-size:13px;
+}
+
+nav{
+ display:flex;
+ gap:9px;
+ padding:12px 16px;
+ background:#10182b;
+ position:sticky;
+ top:0;
+ z-index:20;
+ overflow-x:auto;
+ border-bottom:1px solid #263452;
+}
+
+nav a{
+ color:#dce5f8;
+ text-decoration:none;
+ white-space:nowrap;
+ padding:11px 15px;
+ border-radius:9px;
+ font-size:13px;
+ font-weight:bold;
+}
+
+nav a.active,nav a:hover{
+ background:#20c990;
+ color:#061a15;
+}
+
+main{
+ max-width:1150px;
+ margin:auto;
+ padding:22px 16px 55px;
+}
+
+h1{font-size:27px;margin:8px 0}
+
 h2{font-size:21px}
-.subtitle{color:#aab6d2;line-height:1.5}
-.section{display:none}
-.section.active{display:block}
-.app-card{background:#17223b;border:1px solid #2b3b5d;border-radius:16px;padding:20px;display:flex;align-items:center;gap:18px;max-width:650px;margin-top:22px}
-.app-icon{width:75px;height:75px;border-radius:17px;background:#263b60;display:grid;place-items:center;font-size:35px}
-.app-card h2{margin:0 0 8px}
-.app-card p{color:#b5c2dd;margin:0 0 14px}
-.download{display:inline-block;background:#21c58b;color:#061b16;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:bold}
-.hero-music{padding:22px;border-radius:17px;background:linear-gradient(120deg,#174c45,#192a51);margin:20px 0}
-.hero-music h2{margin:0 0 8px}
-.hero-music p{color:#d2e9e2;margin:0}
-.music-tools{margin:22px 0}
-.search,.genre-select{width:100%;padding:15px;border-radius:11px;border:1px solid #344566;background:#17223b;color:white;font-size:15px;outline:none}
-.genre-select{margin-top:12px}
-.filter{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.filter button{font-size:13px}
-.player{background:#17223b;border:1px solid #2b3b5d;border-radius:16px;padding:14px;margin:20px 0}
-.player h3{margin:5px 0 12px}
-.video{width:100%;aspect-ratio:16/9;background:#070b15;border-radius:11px;overflow:hidden}
-.video iframe{width:100%;height:100%;border:0}
-.player-info{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.player-info p{margin:0;color:#d9e2f5}
-.youtube-link{color:#38dca4;text-decoration:none;font-weight:bold}
-.music-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:18px}
-.music-card{background:#17223b;border:1px solid #2b3b5d;border-radius:14px;overflow:hidden}
-.cover{width:100%;aspect-ratio:16/9;object-fit:cover;background:#26324e;display:block}
+
+h3{line-height:1.35}
+
+p{line-height:1.5}
+
+.subtitle{color:#aebbd6;font-size:14px}
+
+.hero{
+ background:
+ linear-gradient(90deg,rgba(8,13,27,.97),rgba(8,13,27,.48)),
+ url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1400");
+ background-size:cover;
+ background-position:center;
+ min-height:250px;
+ border-radius:20px;
+ padding:28px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ margin:10px 0 25px;
+ border:1px solid #2b3c5c;
+}
+
+.hero h1{
+ font-size:32px;
+ max-width:550px;
+}
+
+.hero p{
+ color:#d0d9ec;
+ max-width:480px;
+}
+
+.hero-button{
+ display:inline-block;
+ background:#21d49a;
+ color:#061a15;
+ padding:13px 19px;
+ border-radius:10px;
+ text-decoration:none;
+ font-weight:bold;
+ width:max-content;
+ margin-top:10px;
+}
+
+.section-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+
+.section-title h2{margin:0}
+
+.music-tools{margin:20px 0}
+
+.search{
+ width:100%;
+ padding:16px;
+ border-radius:12px;
+ border:1px solid #354666;
+ background:#17223b;
+ color:white;
+ font-size:15px;
+ outline:none;
+}
+
+.search:focus{border-color:#21d49a}
+
+.filters{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:14px 0;
+}
+
+.filters button,.genre-button{
+ border:1px solid #354666;
+ background:#17223b;
+ color:white;
+ border-radius:20px;
+ padding:10px 14px;
+ cursor:pointer;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.filters button.active,.genre-button:hover{
+ background:#21c990;
+ color:#061a15;
+ border-color:#21c990;
+}
+
+.genre-list{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ padding:5px 0 12px;
+}
+
+.music-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+ gap:16px;
+ margin-top:17px;
+}
+
+.music-card{
+ background:#141f37;
+ border:1px solid #293958;
+ border-radius:15px;
+ overflow:hidden;
+ transition:.2s;
+}
+
+.music-card:hover{
+ transform:translateY(-3px);
+ border-color:#21c990;
+}
+
+.cover{
+ width:100%;
+ aspect-ratio:1/1;
+ object-fit:cover;
+ display:block;
+ background:#26324e;
+}
+
 .music-info{padding:13px}
-.music-info h3{font-size:16px;margin:0 0 6px}
-.artist{color:#aebbd7;font-size:13px;margin:0 0 9px}
-.genre-tag{display:inline-block;font-size:11px;color:#35d49a;background:#203b42;padding:5px 8px;border-radius:20px;margin-bottom:12px}
-.card-actions{display:flex;gap:7px;flex-wrap:wrap}
-.listen,.search-youtube{border:0;border-radius:8px;padding:10px 11px;font-weight:bold;cursor:pointer;font-size:12px;text-decoration:none}
-.listen{background:#21c58b;color:#061b16}
-.search-youtube{background:#293957;color:white}
-.empty{color:#b5c2dd;padding:20px 0}
-footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e}
-@media(max-width:500px){
-.logo{font-size:26px}
-.app-card{align-items:flex-start;flex-direction:column}
-.music-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.music-info{padding:10px}
-.music-info h3{font-size:14px}
-.listen,.search-youtube{padding:9px 8px;font-size:11px}
+
+.music-info h3{
+ font-size:15px;
+ margin:0 0 6px;
+}
+
+.artist{
+ color:#aebbd7;
+ font-size:12px;
+ margin:0 0 10px;
+}
+
+.genre-tag{
+ display:inline-block;
+ font-size:10px;
+ color:#35dca5;
+ background:#203b42;
+ padding:5px 9px;
+ border-radius:20px;
+ margin-bottom:12px;
+}
+
+.card-actions{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+}
+
+.listen,.youtube-link{
+ border:0;
+ border-radius:8px;
+ padding:10px 12px;
+ font-size:12px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+
+.listen{
+ background:#21c990;
+ color:#061a15;
+}
+
+.youtube-link{
+ background:#293957;
+ color:white;
+}
+
+.player{
+ background:linear-gradient(135deg,#172542,#122c36);
+ border:1px solid #354766;
+ border-radius:17px;
+ padding:16px;
+ margin:25px 0;
+}
+
+.player-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.player-header h2{margin:0}
+
+.video{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#050914;
+ border-radius:12px;
+ overflow:hidden;
+ margin-top:13px;
+}
+
+.video iframe{
+ width:100%;
+ height:100%;
+ border:0;
+}
+
+.player-info{
+ margin-top:12px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.player-info p{
+ color:#dce5f8;
+ font-size:13px;
+ margin:0;
+}
+
+.empty{
+ color:#aebbd7;
+ padding:20px 0;
+}
+
+.ad-space{
+ margin:25px 0;
+ min-height:90px;
+ text-align:center;
+ color:#7584a2;
+ font-size:11px;
+}
+
+.newsletter{
+ margin-top:35px;
+ background:linear-gradient(120deg,#123d42,#182c55);
+ border-radius:17px;
+ padding:23px;
+ text-align:center;
+}
+
+.newsletter h2{margin-top:0}
+
+.newsletter p{color:#c3d2e8}
+
+footer{
+ background:#0d1425;
+ border-top:1px solid #263452;
+ text-align:center;
+ padding:30px 16px;
+ color:#8999b8;
+ font-size:13px;
+}
+
+footer strong{color:#2cdaa0}
+
+footer a{
+ color:#36dca6;
+ text-decoration:none;
+}
+
+@media(max-width:550px){
+
+ .logo{font-size:27px}
+
+ .hero{padding:22px;min-height:220px}
+
+ .hero h1{font-size:25px}
+
+ .music-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+
+ .music-info{padding:10px}
+
+ .music-info h3{font-size:13px}
+
+ .listen,.youtube-link{
+  padding:9px;
+  font-size:10px;
+ }
+
 }
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="header-inner">
-  <div class="logo">App<span>Kota</span></div>
-  <p>O teu portal de aplicativos e música</p>
+  <div>
+   <div class="logo">App<span>Kota</span> 🎵</div>
+   <div class="header-tag">A tua plataforma musical</div>
+  </div>
+  <div class="header-tag">🇦🇴 Angola para o mundo 🌍</div>
  </div>
 </header>
 
 <nav>
- <button id="navApps" class="active" onclick="showSection('apps')">Aplicativos</button>
- <button id="navMusic" onclick="showSection('music')">AppKota Music 🎵</button>
+ <a href="#inicio" class="active">Início</a>
+ <a href="#destaques">Destaques</a>
+ <a href="#biblioteca">Músicas</a>
+ <a href="#generos">Géneros</a>
+ <a href="#player">Leitor</a>
 </nav>
 
 <main>
-<section id="appsSection" class="section active">
- <h1>Aplicativos</h1>
- <p class="subtitle">Encontra e descarrega aplicações para o teu telemóvel.</p>
 
- <div class="app-card">
-  <div class="app-icon">▶️</div>
-  <div>
-   <h2>NewPipe</h2>
-   <p>Aplicação para assistir e ouvir conteúdos do YouTube.</p>
-   <a class="download"
-    href="https://hanbwoqixqjtqqghkykb.supabase.co/storage/v1/object/public/appkota-downloads/NewPipe_v0.29.3.apk"
-    target="_blank" rel="noopener">
-    ⬇ Descarregar APK
-   </a>
-  </div>
+<section id="inicio">
+
+ <div class="hero">
+  <h1>O teu mundo musical começa aqui! 🎶</h1>
+
+  <p>
+   Descobre músicas angolanas e internacionais.
+   Encontra os teus artistas favoritos e desfruta
+   dos melhores sons.
+  </p>
+
+  <a href="#biblioteca" class="hero-button">
+   ▶ Explorar músicas
+  </a>
  </div>
+
 </section>
 
-<section id="musicSection" class="section">
- <h1>AppKota Music 🎵</h1>
- <p class="subtitle">Música angolana e internacional num só lugar.</p>
+<!-- DESTAQUES -->
 
- <div class="hero-music">
-  <h2>🎶 A música é nossa!</h2>
-  <p>Descobre novos sons, encontra os teus artistas favoritos e desfruta da música.</p>
+<section id="destaques">
+
+ <div class="section-title">
+  <h2>🔥 Seleção AppKota</h2>
  </div>
 
- <div class="music-tools">
-  <input id="searchInput" class="search" type="search"
-   placeholder="🔎 Pesquisar música ou artista...">
+ <p class="subtitle">
+  Uma seleção musical para começares a tua experiência.
+ </p>
 
-  <div class="filter">
-   <button class="active" data-filter="Todas">Todas</button>
-   <button data-filter="Angolanas">🇦🇴 Angolanas</button>
-   <button data-filter="Internacionais">🌍 Internacionais</button>
-  </div>
+ <div class="music-grid" id="featuredGrid"></div>
 
-  <select id="genreFilter" class="genre-select">
-   <option value="Todos">Todos os géneros</option>
-   <option value="Kuduro">Kuduro</option>
-   <option value="Kizomba">Kizomba</option>
-   <option value="Semba">Semba</option>
-   <option value="Afrobeat">Afrobeat</option>
-   <option value="Rap">Rap</option>
-   <option value="Gospel">Gospel</option>
-  </select>
+</section>
+
+<!-- PUBLICIDADE -->
+
+<div class="ad-space">
+ Publicidade
+</div>
+
+<!-- GÉNEROS -->
+
+<section id="generos">
+
+ <div class="section-title">
+  <h2>🎼 Explorar géneros</h2>
  </div>
+
+ <div class="genre-list">
+  <button class="genre-button" onclick="selectGenre('Todos')">Todos</button>
+  <button class="genre-button" onclick="selectGenre('Kuduro')">Kuduro</button>
+  <button class="genre-button" onclick="selectGenre('Kizomba')">Kizomba</button>
+  <button class="genre-button" onclick="selectGenre('Semba')">Semba</button>
+  <button class="genre-button" onclick="selectGenre('Afrobeat')">Afrobeat</button>
+  <button class="genre-button" onclick="selectGenre('Rap')">Rap</button>
+  <button class="genre-button" onclick="selectGenre('Gospel')">Gospel</button>
+ </div>
+
+</section>
+
+<!-- PLAYER -->
+
+<section id="player">
 
  <div class="player">
-  <h3>🎧 Leitor AppKota</h3>
+
+  <div class="player-header">
+   <h2>🎧 AppKota Player</h2>
+   <span style="color:#35dca5;font-size:12px">LEITOR ONLINE</span>
+  </div>
+
   <div class="video" id="videoArea">
    <div style="height:100%;display:grid;place-items:center;color:#aebbd7;text-align:center;padding:20px">
-    Escolhe uma música da biblioteca para começar.
+    <div>
+     <div style="font-size:45px">🎵</div>
+     Escolhe uma música para começar a ouvir.
+    </div>
    </div>
   </div>
 
   <div class="player-info">
    <p id="nowPlaying">Nenhuma música seleccionada</p>
-   <a id="youtubeLink" class="youtube-link"
-    href="https://www.youtube.com/" target="_blank"
-    rel="noopener" style="display:none">
-    Abrir no YouTube ↗
+
+   <a id="youtubeLink"
+      href="#"
+      class="youtube-link"
+      target="_blank"
+      rel="noopener"
+      style="display:none">
+      Abrir no YouTube ↗
    </a>
   </div>
+
  </div>
 
- <h2>🔥 Biblioteca musical</h2>
- <p class="subtitle" id="resultCount"></p>
+</section>
+
+<!-- BIBLIOTECA -->
+
+<section id="biblioteca">
+
+ <div class="section-title">
+  <h2>🎵 Biblioteca musical</h2>
+ </div>
+
+ <p class="subtitle">
+  Pesquisa e encontra a música que procuras.
+ </p>
+
+ <div class="music-tools">
+
+  <input
+   id="searchInput"
+   class="search"
+   type="search"
+   placeholder="🔎 Pesquisar música, artista ou género..."
+  >
+
+  <div class="filters">
+   <button class="active" data-filter="Todas">Todas</button>
+   <button data-filter="Angolanas">🇦🇴 Angolanas</button>
+   <button data-filter="Internacionais">🌍 Internacionais</button>
+  </div>
+
+ </div>
+
+ <div class="section-title">
+  <h2 id="catalogTitle">Todas as músicas</h2>
+  <span id="resultCount" class="subtitle"></span>
+ </div>
+
  <div class="music-grid" id="musicGrid"></div>
 
  <p class="empty" id="emptyMessage" style="display:none">
-  Não encontrámos essa música no catálogo.
+  Não encontrámos músicas com esses critérios.
  </p>
 
- <button id="searchMore" class="listen" style="display:none"
-  onclick="searchOnYouTube()">Pesquisar no YouTube ↗</button>
 </section>
+
+<!-- MAIS CONTEÚDO -->
+
+<section class="newsletter">
+
+ <h2>🌍 AppKota Music</h2>
+
+ <p>
+  A música angolana merece chegar mais longe.
+  Descobre novos ritmos e acompanha a cultura musical
+  de Angola e do mundo.
+ </p>
+
+ <a href="#biblioteca" class="hero-button">
+  Descobrir músicas 🎶
+ </a>
+
+</section>
+
 </main>
 
 <footer>
- AppKota © 2026 — O teu portal de aplicativos e música.
+
+ <div class="logo">App<span>Kota</span> 🎵</div>
+
+ <p>Conecta-te aos melhores sons de Angola e do mundo.</p>
+
+ <p>
+  Música • Cultura • Entretenimento
+ </p>
+
+ <p>
+  © 2026 AppKota Music — Todos os direitos reservados.
+ </p>
+
+ <p>
+  Os conteúdos de vídeo são apresentados através do YouTube.
+  Os respectivos direitos pertencem aos seus titulares.
+ </p>
+
 </footer>
 
 <script>
+
+/* =================================
+   BIBLIOTECA MUSICAL
+================================= */
+
 const songs = [
- {title:"Coringa",artist:"Preto Show, Filho do Zua e convidados",category:"Angolanas",genre:"Rap",id:"hppi-7hFyWs"},
- {title:"Mix de Bonga",artist:"Bonga — Semba Angolano",category:"Angolanas",genre:"Semba",id:"dZBdRjL-Kl0"},
- {title:"Semba da Banda",artist:"Zé Ngola",category:"Angolanas",genre:"Semba",id:"fQtkMSJ63pM"},
- {title:"Mussulo",artist:"DJ Malvado, DJ Aka-m e Doddy",category:"Angolanas",genre:"Afrobeat",id:"lAsV_WlWv-4"},
- {title:"Vem Dançar",artist:"Yuri da Cunha, Ary e Dada 2",category:"Angolanas",genre:"Kuduro",id:"7qmJ24cWtow"},
- {title:"Cama Vazia",artist:"Black Spygo e Anna Joyce",category:"Angolanas",genre:"Kizomba",id:"iHsVuWd6hHw"},
- {title:"Babete",artist:"Landrick",category:"Angolanas",genre:"Kizomba",id:"H9etTzcocfU"},
- {title:"Last Last",artist:"Burna Boy",category:"Internacionais",genre:"Afrobeat",id:"421w1j87fEM"},
- {title:"Calm Down",artist:"Rema e Selena Gomez",category:"Internacionais",genre:"Afrobeat",id:"WcIcVapfqXw"},
- {title:"Essence",artist:"Wizkid ft. Tems",category:"Internacionais",genre:"Afrobeat",id:"jipQpjUA_o8"},
- {title:"Laho",artist:"Shallipopi",category:"Internacionais",genre:"Afrobeat",id:"OFtYscjjdCk"},
- {title:"Baby (Is It a Crime)",artist:"Rema",category:"Internacionais",genre:"Afrobeat",id:"iiOHqmmjdGk"},
- {title:"Update",artist:"Burna Boy",category:"Internacionais",genre:"Afrobeat",id:"qR8-uQ5LixE"},
- {title:"Piece of My Heart",artist:"Wizkid ft. Brent Faiyaz",category:"Internacionais",genre:"Afrobeat",id:"zr_sTaYTCnU"}
+
+ {
+  title:"Coringa",
+  artist:"Preto Show, Filho do Zua e convidados",
+  category:"Angolanas",
+  genre:"Rap",
+  id:"hppi-7hFyWs"
+ },
+
+ {
+  title:"Mix de Bonga",
+  artist:"Bonga — Semba Angolano",
+  category:"Angolanas",
+  genre:"Semba",
+  id:"dZBdRjL-Kl0"
+ },
+
+ {
+  title:"Semba da Banda",
+  artist:"Zé Ngola",
+  category:"Angolanas",
+  genre:"Semba",
+  id:"fQtkMSJ63pM"
+ },
+
+ {
+  title:"Mussulo",
+  artist:"DJ Malvado, DJ Aka-m e Doddy",
+  category:"Angolanas",
+  genre:"Afrobeat",
+  id:"lAsV_WlWv-4"
+ },
+
+ {
+  title:"Vem Dançar",
+  artist:"Yuri da Cunha, Ary e Dada 2",
+  category:"Angolanas",
+  genre:"Kuduro",
+  id:"7qmJ24cWtow"
+ },
+
+ {
+  title:"Cama Vazia",
+  artist:"Black Spygo e Anna Joyce",
+  category:"Angolanas",
+  genre:"Kizomba",
+  id:"iHsVuWd6hHw"
+ },
+
+ {
+  title:"Babete",
+  artist:"Landrick",
+  category:"Angolanas",
+  genre:"Kizomba",
+  id:"H9etTzcocfU"
+ },
+
+ {
+  title:"Last Last",
+  artist:"Burna Boy",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"421w1j87fEM"
+ },
+
+ {
+  title:"Calm Down",
+  artist:"Rema e Selena Gomez",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"WcIcVapfqXw"
+ },
+
+ {
+  title:"Essence",
+  artist:"Wizkid ft. Tems",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"jipQpjUA_o8"
+ },
+
+ {
+  title:"Laho",
+  artist:"Shallipopi",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"OFtYscjjdCk"
+ },
+
+ {
+  title:"Baby (Is It a Crime)",
+  artist:"Rema",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"iiOHqmmjdGk"
+ },
+
+ {
+  title:"Update",
+  artist:"Burna Boy",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"qR8-uQ5LixE"
+ },
+
+ {
+  title:"Piece of My Heart",
+  artist:"Wizkid ft. Brent Faiyaz",
+  category:"Internacionais",
+  genre:"Afrobeat",
+  id:"zr_sTaYTCnU"
+ }
+
 ];
+
+/* =================================
+   ESTADO
+================================= */
 
 let currentFilter="Todas";
 let currentGenre="Todos";
 let currentSearch="";
 
-function showSection(section){
- document.getElementById("appsSection").classList.toggle("active",section==="apps");
- document.getElementById("musicSection").classList.toggle("active",section==="music");
- document.getElementById("navApps").classList.toggle("active",section==="apps");
- document.getElementById("navMusic").classList.toggle("active",section==="music");
+/* =================================
+   CRIAR CARTÕES
+================================= */
+
+function createCard(song){
+
+ const card=document.createElement("article");
+ card.className="music-card";
+
+ const cover=document.createElement("img");
+ cover.className="cover";
+ cover.loading="lazy";
+ cover.src="https://i.ytimg.com/vi/"+song.id+"/hqdefault.jpg";
+ cover.alt="Capa de "+song.title;
+
+ cover.onerror=function(){
+  this.src="https://placehold.co/400x400/17223b/35d49a?text=AppKota+Music";
+ };
+
+ const info=document.createElement("div");
+ info.className="music-info";
+
+ const title=document.createElement("h3");
+ title.textContent=song.title;
+
+ const artist=document.createElement("p");
+ artist.className="artist";
+ artist.textContent=song.artist;
+
+ const genre=document.createElement("span");
+ genre.className="genre-tag";
+ genre.textContent=song.genre;
+
+ const actions=document.createElement("div");
+ actions.className="card-actions";
+
+ const play=document.createElement("button");
+ play.className="listen";
+ play.textContent="▶ Ouvir";
+
+ play.onclick=function(){
+  playSong(song);
+ };
+
+ const youtube=document.createElement("a");
+ youtube.className="youtube-link";
+ youtube.textContent="YouTube ↗";
+ youtube.href="https://www.youtube.com/watch?v="+song.id;
+ youtube.target="_blank";
+ youtube.rel="noopener";
+
+ actions.append(play,youtube);
+ info.append(title,artist,genre,actions);
+ card.append(cover,info);
+
+ return card;
 }
 
+/* =================================
+   MÚSICAS EM DESTAQUE
+================================= */
+
+function renderFeatured(){
+
+ const grid=document.getElementById("featuredGrid");
+
+ grid.innerHTML="";
+
+ songs.slice(0,4).forEach(song=>{
+  grid.appendChild(createCard(song));
+ });
+
+}
+
+/* =================================
+   PESQUISA E FILTROS
+================================= */
+
 function renderSongs(){
+
  const grid=document.getElementById("musicGrid");
+
+ grid.innerHTML="";
+
  const query=currentSearch.toLowerCase().trim();
 
  const filtered=songs.filter(song=>{
-  const categoryMatch=currentFilter==="Todas" || song.category===currentFilter;
-  const genreMatch=currentGenre==="Todos" || song.genre===currentGenre;
-  const textMatch=(song.title+" "+song.artist+" "+song.category+" "+song.genre).toLowerCase().includes(query);
+
+  const categoryMatch=
+   currentFilter==="Todas" ||
+   song.category===currentFilter;
+
+  const genreMatch=
+   currentGenre==="Todos" ||
+   song.genre===currentGenre;
+
+  const textMatch=(
+   song.title+" "+
+   song.artist+" "+
+   song.category+" "+
+   song.genre
+  ).toLowerCase().includes(query);
+
   return categoryMatch && genreMatch && textMatch;
+
  });
 
- grid.innerHTML=filtered.map(song=>`
-  <article class="music-card">
-   <img class="cover"
-    src="https://i.ytimg.com/vi/${song.id}/hqdefault.jpg"
-    alt="Capa de ${song.title}" loading="lazy"
-    onerror="this.style.display='none'">
-
-   <div class="music-info">
-    <h3>${song.title}</h3>
-    <p class="artist">${song.artist}</p>
-    <span class="genre-tag">${song.genre}</span>
-
-    <div class="card-actions">
-     <button class="listen"
-      onclick="playSong('${song.id}','${song.title}','${song.artist}')">
-      ▶ Ouvir
-     </button>
-
-     <a class="search-youtube"
-      href="https://www.youtube.com/watch?v=${song.id}"
-      target="_blank" rel="noopener">YouTube ↗</a>
-    </div>
-   </div>
-  </article>
- `).join("");
+ filtered.forEach(song=>{
+  grid.appendChild(createCard(song));
+ });
 
  document.getElementById("resultCount").textContent=
-  filtered.length+" música(s) encontradas";
+  filtered.length+" música(s)";
 
- const empty=filtered.length===0;
- document.getElementById("emptyMessage").style.display=empty?"block":"none";
- document.getElementById("searchMore").style.display=
-  empty && query?"inline-block":"none";
+ document.getElementById("catalogTitle").textContent=
+  currentFilter==="Todas"?"Todas as músicas":currentFilter;
+
+ document.getElementById("emptyMessage").style.display=
+  filtered.length===0?"block":"none";
+
 }
 
-function playSong(id,title,artist){
- document.getElementById("videoArea").innerHTML=`
-  <iframe
-   src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
-   title="${title}"
-   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-   allowfullscreen></iframe>`;
+/* =================================
+   REPRODUZIR MÚSICA
+================================= */
+
+function playSong(song){
+
+ const videoArea=document.getElementById("videoArea");
+
+ const iframe=document.createElement("iframe");
+
+ iframe.src=
+  "https://www.youtube-nocookie.com/embed/"+
+  encodeURIComponent(song.id)+
+  "?autoplay=1&rel=0&playsinline=1";
+
+ iframe.title="AppKota Player - "+song.title;
+
+ iframe.allow=
+  "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+ iframe.allowFullscreen=true;
+
+ videoArea.replaceChildren(iframe);
 
  document.getElementById("nowPlaying").textContent=
-  "A tocar: "+title+" — "+artist;
+  "A tocar: "+song.title+" — "+song.artist;
 
  const link=document.getElementById("youtubeLink");
- link.href="https://www.youtube.com/watch?v="+id;
- link.style.display="inline";
 
- document.querySelector(".player").scrollIntoView({
-  behavior:"smooth",block:"start"
+ link.href="https://www.youtube.com/watch?v="+song.id;
+
+ link.style.display="inline-block";
+
+ document.getElementById("player").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
  });
+
 }
 
-function searchOnYouTube(){
- const query=document.getElementById("searchInput").value.trim();
- if(query){
-  window.open(
-   "https://www.youtube.com/results?search_query="+encodeURIComponent(query),
-   "_blank"
-  );
- }
+/* =================================
+   FILTRAR POR GÉNERO
+================================= */
+
+function selectGenre(genre){
+
+ currentGenre=genre;
+
+ document.getElementById("biblioteca").scrollIntoView({
+  behavior:"smooth"
+ });
+
+ renderSongs();
+
 }
 
-document.getElementById("searchInput").addEventListener("input",function(){
+/* =================================
+   PESQUISA
+================================= */
+
+document.getElementById("searchInput")
+.addEventListener("input",function(){
+
  currentSearch=this.value;
+
  renderSongs();
+
 });
 
-document.getElementById("genreFilter").addEventListener("change",function(){
- currentGenre=this.value;
- renderSongs();
-});
+/* =================================
+   FILTROS DE CATEGORIA
+================================= */
 
-document.querySelectorAll(".filter button").forEach(button=>{
+document.querySelectorAll(".filters button")
+.forEach(button=>{
+
  button.addEventListener("click",function(){
-  document.querySelectorAll(".filter button").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll(".filters button")
+  .forEach(b=>b.classList.remove("active"));
+
   this.classList.add("active");
+
   currentFilter=this.dataset.filter;
+
   renderSongs();
+
  });
+
 });
 
+/* =================================
+   INICIALIZAÇÃO
+================================= */
+
+renderFeatured();
 renderSongs();
+
 </script>
+
 </body>
 </html>
