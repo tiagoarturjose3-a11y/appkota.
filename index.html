@@ -5,6 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AppKota - Aplicativos e Música</title>
+
+<!-- GOOGLE ANALYTICS 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QLXB6D9MBG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QLXB6D9MBG');
+</script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f5f7ff}
@@ -159,104 +169,20 @@ footer{text-align:center;padding:25px;color:#8998b8;border-top:1px solid #26324e
 
 <script>
 const songs = [
- {
-  title:"Coringa",
-  artist:"Preto Show, Filho do Zua e convidados",
-  category:"Angolanas",
-  genre:"Rap",
-  id:"hppi-7hFyWs"
- },
- {
-  title:"Mix de Bonga",
-  artist:"Bonga — Semba Angolano",
-  category:"Angolanas",
-  genre:"Semba",
-  id:"dZBdRjL-Kl0"
- },
- {
-  title:"Semba da Banda",
-  artist:"Zé Ngola",
-  category:"Angolanas",
-  genre:"Semba",
-  id:"fQtkMSJ63pM"
- },
- {
-  title:"Mussulo",
-  artist:"DJ Malvado, DJ Aka-m e Doddy",
-  category:"Angolanas",
-  genre:"Afrobeat",
-  id:"lAsV_WlWv-4"
- },
- {
-  title:"Vem Dançar",
-  artist:"Yuri da Cunha, Ary e Dada 2",
-  category:"Angolanas",
-  genre:"Kuduro",
-  id:"7qmJ24cWtow"
- },
- {
-  title:"Cama Vazia",
-  artist:"Black Spygo e Anna Joyce",
-  category:"Angolanas",
-  genre:"Kizomba",
-  id:"iHsVuWd6hHw"
- },
- {
-  title:"Babete",
-  artist:"Landrick",
-  category:"Angolanas",
-  genre:"Kizomba",
-  id:"H9etTzcocfU"
- },
- {
-  title:"Last Last",
-  artist:"Burna Boy",
-  category:"Internacionais",
-  genre:"Afrobeat",
-  id:"421w1j87fEM"
- },
- {
-  title:"Calm Down",
-  artist:"Rema e Selena Gomez",
-  category:"Internacionais",
-  genre:"Afrobeat",
-  id:"WcIcVapfqXw"
- },
- {
-  title:"Essence",
-  artist:"Wizkid ft. Tems",
-  category:"Internacionais",
-  genre:"Afrobeat",
-  id:"jipQpjUA_o8"
- },
- {
-  title:"Laho",
-  artist:"Shallipopi",
-  category:"Internacionais",
-  genre:"Afrobeat",
-  id:"OFtYscjjdCk"
- },
- {
-  title:"Baby (Is It a Crime)",
-  artist:"Rema",
-  category:"Internacionais",
-  genre:"Afrobeat",
-  id:"iiOHqmmjdGk"
- },
- {
-  title:"Update",
-  artist:"Burna Boy",
-  category:"Internacionais",
-  genre:"Afrobeat",
-  id:"qR8-uQ5LixE"
- },
- {
-  title:"Piece of My Heart",
-  artist:"Wizkid ft. Brent Faiyaz",
-  category:"Internacionais",
-  genre:"Afrobeat",
-  id:"zr_sTaYTCnU"
- }
+ {title:"Coringa",artist:"Preto Show, Filho do Zua e convidados",category:"Angolanas",genre:"Rap",id:"hppi-7hFyWs"},
+ {title:"Mix de Bonga",artist:"Bonga — Semba Angolano",category:"Angolanas",genre:"Semba",id:"dZBdRjL-Kl0"},
+ {title:"Semba da Banda",artist:"Zé Ngola",category:"Angolanas",genre:"Semba",id:"fQtkMSJ63pM"},
+ {title:"Mussulo",artist:"DJ Malvado, DJ Aka-m e Doddy",category:"Angolanas",genre:"Afrobeat",id:"lAsV_WlWv-4"},
+ {title:"Vem Dançar",artist:"Yuri da Cunha, Ary e Dada 2",category:"Angolanas",genre:"Kuduro",id:"7qmJ24cWtow"},
+ {title:"Cama Vazia",artist:"Black Spygo e Anna Joyce",category:"Angolanas",genre:"Kizomba",id:"iHsVuWd6hHw"},
+ {title:"Babete",artist:"Landrick",category:"Angolanas",genre:"Kizomba",id:"H9etTzcocfU"},
+ {title:"Last Last",artist:"Burna Boy",category:"Internacionais",genre:"Afrobeat",id:"421w1j87fEM"},
+ {title:"Calm Down",artist:"Rema e Selena Gomez",category:"Internacionais",genre:"Afrobeat",id:"WcIcVapfqXw"},
+ {title:"Essence",artist:"Wizkid ft. Tems",category:"Internacionais",genre:"Afrobeat",id:"jipQpjUA_o8"},
+ {title:"Laho",artist:"Shallipopi",category:"Internacionais",genre:"Afrobeat",id:"OFtYscjjdCk"},
+ {title:"Baby (Is It a Crime)",artist:"Rema",category:"Internacionais",genre:"Afrobeat",id:"iiOHqmmjdGk"},
+ {title:"Update",artist:"Burna Boy",category:"Internacionais",genre:"Afrobeat",id:"qR8-uQ5LixE"},
+ {title:"Piece of My Heart",artist:"Wizkid ft. Brent Faiyaz",category:"Internacionais",genre:"Afrobeat",id:"zr_sTaYTCnU"}
 ];
 
 let currentFilter="Todas";
