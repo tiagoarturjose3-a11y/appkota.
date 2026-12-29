@@ -16,10 +16,10 @@
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QLXB6D9MBG"></script>
 <script>
-window.dataLayer = window.dataLayer || [];
+window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-QLXB6D9MBG');
+gtag('js',new Date());
+gtag('config','G-QLXB6D9MBG');
 </script>
 
 <style>
@@ -68,10 +68,7 @@ header{
 }
 .logo span{color:var(--green)}
 .navlinks{display:flex;gap:18px;align-items:center}
-.navlinks a{
-  color:var(--muted);
-  font-size:13px;
-}
+.navlinks a{color:var(--muted);font-size:13px}
 .navlinks a:hover{color:var(--green)}
 .hero{
   max-width:1150px;
@@ -106,7 +103,7 @@ h1 span{color:var(--green)}
   max-width:680px;
   margin-top:25px;
 }
-.searchbox input{
+.searchbox input,.yt-form input{
   flex:1;
   min-width:0;
   background:#081321;
@@ -116,7 +113,7 @@ h1 span{color:var(--green)}
   padding:15px;
   outline:none;
 }
-.searchbox input:focus{border-color:var(--green)}
+.searchbox input:focus,.yt-form input:focus{border-color:var(--green)}
 .btn{
   border:0;
   border-radius:11px;
@@ -143,11 +140,7 @@ main{max-width:1150px;margin:auto;padding:0 18px 55px}
 }
 h2{font-size:23px;margin:0}
 .muted{color:var(--muted)}
-.categories{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-}
+.categories{display:flex;gap:9px;flex-wrap:wrap}
 .chip{
   background:var(--panel);
   color:var(--muted);
@@ -167,11 +160,7 @@ h2{font-size:23px;margin:0}
   overflow:hidden;
   border:1px solid var(--border);
 }
-.player{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;
-}
+.player{position:relative;width:100%;aspect-ratio:16/9}
 .player iframe{
   position:absolute;
   inset:0;
@@ -215,15 +204,11 @@ h2{font-size:23px;margin:0}
   justify-content:center;
   overflow:hidden;
 }
-.cover img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.cover .music-icon{font-size:40px}
+.cover img{width:100%;height:100%;object-fit:cover}
+.music-icon{font-size:40px}
 .card-content{padding:13px}
 .card h3{font-size:15px;margin:0 0 7px}
-.card p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.card p{font-size:12px;color:var(--muted);margin:0 0 10px}
 .card-actions{display:flex;gap:7px;flex-wrap:wrap}
 .card-actions button{
   border:1px solid var(--border);
@@ -251,16 +236,6 @@ h2{font-size:23px;margin:0}
 }
 .youtube-search p{color:var(--muted);line-height:1.6}
 .yt-form{display:flex;gap:9px}
-.yt-form input{
-  flex:1;
-  min-width:0;
-  padding:14px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#081321;
-  color:white;
-  outline:none;
-}
 .stat{
   display:flex;
   justify-content:space-between;
@@ -272,6 +247,20 @@ h2{font-size:23px;margin:0}
   padding:17px;
 }
 .stat strong{font-size:25px;color:var(--green)}
+.progress-track{
+  height:9px;
+  background:#1b2a3d;
+  border-radius:20px;
+  margin-top:12px;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;
+  width:10%;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .3s;
+}
 footer{
   border-top:1px solid var(--border);
   padding:30px 18px;
@@ -293,7 +282,6 @@ footer{
   display:none;
   max-width:90%;
 }
-.hidden{display:none!important}
 @media(max-width:850px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -377,7 +365,7 @@ footer{
   <section class="section" id="catalogo">
     <div class="section-head">
       <h2>🔥 Catálogo musical</h2>
-      <span class="muted" id="musicCount">14 músicas</span>
+      <span class="muted" id="musicCount">100 músicas</span>
     </div>
 
     <div class="categories" id="categoryFilters">
@@ -436,13 +424,13 @@ footer{
     </div>
     <div class="stat">
       <div>
-        <strong id="catalogProgress">14 / 1.000</strong>
-        <div class="muted">Músicas confirmadas no catálogo</div>
+        <strong id="catalogProgress">100 / 1.000</strong>
+        <div class="muted">Entradas no catálogo</div>
       </div>
-      <strong id="progressPercent">1,4%</strong>
+      <strong id="progressPercent">10%</strong>
     </div>
-    <div style="height:9px;background:#1b2a3d;border-radius:20px;margin-top:12px;overflow:hidden">
-      <div id="progressBar" style="height:100%;width:1.4%;background:var(--green);border-radius:20px"></div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
     </div>
     <p class="muted" style="font-size:12px">
       O catálogo será ampliado com músicas e vídeos identificados e confirmados.
@@ -469,116 +457,194 @@ footer{
   <p>Os vídeos são disponibilizados através do YouTube e pertencem aos respectivos titulares.</p>
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const music = [
   {
     title:"Coringa",
     artist:"Preto Show, Filho do Zua e convidados",
-    category:"Angolanas",
-    genre:"Rap",
-    id:"hppi-7hFyWs"
+    category:"Angolanas",genre:"Rap",id:"hppi-7hFyWs"
   },
   {
     title:"Mix de Bonga",
     artist:"Bonga",
-    category:"Angolanas",
-    genre:"Semba",
-    id:"dZBdRjL-Kl0"
+    category:"Angolanas",genre:"Semba",id:"dZBdRjL-Kl0"
   },
   {
     title:"Semba da Banda",
     artist:"Zé Ngola",
-    category:"Angolanas",
-    genre:"Semba",
-    id:"fQtkMSJ63pM"
+    category:"Angolanas",genre:"Semba",id:"fQtkMSJ63pM"
   },
   {
     title:"Mussulo",
     artist:"DJ Malvado, DJ Aka-m e Doddy",
-    category:"Angolanas",
-    genre:"Afrobeat",
-    id:"lAsV_WlWv-4"
+    category:"Angolanas",genre:"Afrobeat",id:"lAsV_WlWv-4"
   },
   {
     title:"Vem Dançar",
     artist:"Yuri da Cunha, Ary e Dada 2",
-    category:"Angolanas",
-    genre:"Kuduro",
-    id:"7qmJ24cWtow"
+    category:"Angolanas",genre:"Kuduro",id:"7qmJ24cWtow"
   },
   {
     title:"Cama Vazia",
     artist:"Black Spygo e Anna Joyce",
-    category:"Angolanas",
-    genre:"Kizomba",
-    id:"iHsVuWd6hHw"
+    category:"Angolanas",genre:"Kizomba",id:"iHsVuWd6hHw"
   },
   {
     title:"Babete",
     artist:"Landrick",
-    category:"Angolanas",
-    genre:"Kizomba",
-    id:"H9etTzcocfU"
+    category:"Angolanas",genre:"Kizomba",id:"H9etTzcocfU"
   },
   {
     title:"Last Last",
     artist:"Burna Boy",
-    category:"Internacionais",
-    genre:"Afrobeat",
-    id:"421w1j87fEM"
+    category:"Internacionais",genre:"Afrobeat",id:"421w1j87fEM"
   },
   {
     title:"Calm Down",
     artist:"Rema e Selena Gomez",
-    category:"Internacionais",
-    genre:"Afrobeat",
-    id:"WcIcVapfqXw"
+    category:"Internacionais",genre:"Afrobeat",id:"WcIcVapfqXw"
   },
   {
     title:"Essence",
     artist:"Wizkid ft. Tems",
-    category:"Internacionais",
-    genre:"Afrobeat",
-    id:"jipQpjUA_o8"
+    category:"Internacionais",genre:"Afrobeat",id:"jipQpjUA_o8"
   },
   {
     title:"Laho",
     artist:"Shallipopi",
-    category:"Internacionais",
-    genre:"Afrobeat",
-    id:"OFtYscjjdCk"
+    category:"Internacionais",genre:"Afrobeat",id:"OFtYscjjdCk"
   },
   {
     title:"Baby (Is It a Crime)",
     artist:"Rema",
-    category:"Internacionais",
-    genre:"Afrobeat",
-    id:"iiOHqmmjdGk"
+    category:"Internacionais",genre:"Afrobeat",id:"iiOHqmmjdGk"
   },
   {
     title:"Update",
     artist:"Burna Boy",
-    category:"Internacionais",
-    genre:"Afrobeat",
-    id:"qR8-uQ5LixE"
+    category:"Internacionais",genre:"Afrobeat",id:"qR8-uQ5LixE"
   },
   {
     title:"Piece of My Heart",
     artist:"Wizkid ft. Brent Faiyaz",
-    category:"Internacionais",
-    genre:"Afrobeat",
-    id:"zr_sTaYTCnU"
+    category:"Internacionais",genre:"Afrobeat",id:"zr_sTaYTCnU"
   }
 ];
 
-let activeFilter = "Todas";
-let currentMusic = music[0];
+const extraSongs = [
+  ["Perigosa","C4 Pedro ft. Anselmo Ralph","Angolanas","Kizomba"],
+  ["African Beauty","C4 Pedro ft. Djodje","Angolanas","Kizomba"],
+  ["Vamos Ficar Por Aqui","C4 Pedro","Angolanas","Kizomba"],
+  ["Tu És a Mulher","C4 Pedro","Angolanas","Kizomba"],
+  ["Não Me Toca","Anselmo Ralph","Angolanas","Kizomba"],
+  ["Única Mulher","Anselmo Ralph","Angolanas","Kizomba"],
+  ["Curtição","Anselmo Ralph","Angolanas","Afrobeat"],
+  ["Todo Teu","Anselmo Ralph","Angolanas","Kizomba"],
+  ["Loucos","Matias Damásio","Angolanas","Kizomba"],
+  ["Matemática do Amor","Matias Damásio","Angolanas","Kizomba"],
+  ["Teu Olhar","Matias Damásio","Angolanas","Kizomba"],
+  ["Juro Por Tudo","Matias Damásio","Angolanas","Kizomba"],
+  ["Como Antes","Matias Damásio","Angolanas","Kizomba"],
+  ["Injusta","Yola Semedo","Angolanas","Kizomba"],
+  ["Volta Amor","Yola Semedo","Angolanas","Kizomba"],
+  ["Você Me Abusou","Yola Semedo","Angolanas","Kizomba"],
+  ["Maldita","Yola Semedo","Angolanas","Kizomba"],
+  ["Pió Pió","Ary","Angolanas","Kuduro"],
+  ["Como Te Sentes Tu","Ary","Angolanas","Kizomba"],
+  ["Meu Amigo","Ary","Angolanas","Kizomba"],
+  ["Boda","Paulo Flores","Angolanas","Semba"],
+  ["Poema do Semba","Paulo Flores","Angolanas","Semba"],
+  ["Njila ia Dikanga","Paulo Flores","Angolanas","Semba"],
+  ["Semba de Angola","Paulo Flores","Angolanas","Semba"],
+  ["Omboio","Pérola","Angolanas","Kizomba"],
+  ["Sincera","Pérola","Angolanas","Kizomba"],
+  ["Presta Atenção","Pérola","Angolanas","Kizomba"],
+  ["Amanhã","Pérola","Angolanas","Kizomba"],
+  ["Atitude","NGA","Angolanas","Rap"],
+  ["Mwangolé","NGA","Angolanas","Rap"],
+  ["Renascimento","NGA","Angolanas","Rap"],
+  ["King","Prodígio","Angolanas","Rap"],
+  ["A Velha Escola","Prodígio","Angolanas","Rap"],
+  ["Chão","Titica","Angolanas","Kuduro"],
+  ["Abençoa","Titica","Angolanas","Kuduro"],
+  ["Makongo","Titica","Angolanas","Kuduro"],
+  ["Dá Só","Noite e Dia","Angolanas","Kuduro"],
+  ["Tic Tac","Noite e Dia","Angolanas","Kuduro"],
+  ["É Só Bater","Noite e Dia","Angolanas","Kuduro"],
+  ["Zinha","Bruna Tatiana","Angolanas","Kizomba"],
+  ["Amo-te","Bruna Tatiana","Angolanas","Kizomba"],
+  ["Meu Tudo","Landrick","Angolanas","Kizomba"],
+  ["Fila da Goda","Landrick","Angolanas","Kizomba"],
+  ["Kuyuyu","Yuri da Cunha","Angolanas","Semba"],
+  ["Atchu Tchutcha","Yuri da Cunha","Angolanas","Semba"],
+  ["Mar Azul","Yuri da Cunha","Angolanas","Semba"],
+  ["Kandengue Atrevido","Dog Murras","Angolanas","Kuduro"],
+  ["Zebedé","Dog Murras","Angolanas","Kuduro"],
+  ["O Kota é Kota","Dog Murras","Angolanas","Kuduro"],
+  ["Kuduro é Vida","Nagrelha","Angolanas","Kuduro"],
+  ["A Minha Banda","Nagrelha","Angolanas","Kuduro"],
+  ["Tá Doce","Nagrelha","Angolanas","Kuduro"],
+  ["Semba Luanda","Bonga","Angolanas","Semba"],
+  ["Mona Ki Ngi Xica","Bonga","Angolanas","Semba"],
+  ["Mariquinha","Bonga","Angolanas","Semba"],
+  ["Muxima","Lourena Nhate","Angolanas","Semba"],
+  ["Nguxi","Lourena Nhate","Angolanas","Semba"],
+  ["Sodade","Jovens do Prenda","Angolanas","Semba"],
+  ["Nguitá","Jovens do Prenda","Angolanas","Semba"],
+  ["Kangila","Kassav'","Internacionais","Kizomba"],
+  ["Désolé","Kassav'","Internacionais","Kizomba"],
+  ["Ye","Burna Boy","Internacionais","Afrobeat"],
+  ["On the Low","Burna Boy","Internacionais","Afrobeat"],
+  ["Anybody","Burna Boy","Internacionais","Afrobeat"],
+  ["City Boys","Burna Boy","Internacionais","Afrobeat"],
+  ["Unavailable","Davido ft. Musa Keys","Internacionais","Afrobeat"],
+  ["Fall","Davido","Internacionais","Afrobeat"],
+  ["If","Davido","Internacionais","Afrobeat"],
+  ["FIA","Davido","Internacionais","Afrobeat"],
+  ["Soco","StarBoy ft. Wizkid, Terri, Spotless e Ceeza Milli","Internacionais","Afrobeat"],
+  ["Joro","Wizkid","Internacionais","Afrobeat"],
+  ["Ojuelegba","Wizkid","Internacionais","Afrobeat"],
+  ["Essence Remix","Wizkid ft. Tems e Justin Bieber","Internacionais","Afrobeat"],
+  ["Dumebi","Rema","Internacionais","Afrobeat"],
+  ["Soundgasm","Rema","Internacionais","Afrobeat"],
+  ["Woman","Rema","Internacionais","Afrobeat"],
+  ["Rush","Ayra Starr","Internacionais","Afrobeat"],
+  ["Sability","Ayra Starr","Internacionais","Afrobeat"],
+  ["Bloody Samaritan","Ayra Starr","Internacionais","Afrobeat"],
+  ["People","Libianca","Internacionais","Afrobeat"],
+  ["Peru","Fireboy DML","Internacionais","Afrobeat"],
+  ["Bandana","Fireboy DML ft. Asake","Internacionais","Afrobeat"],
+  ["Sungba","Asake","Internacionais","Afrobeat"],
+  ["Organise","Asake","Internacionais","Afrobeat"],
+  ["Amapiano","Asake ft. Olamide","Internacionais","Afrobeat"],
+  ["Terminator","King Promise","Internacionais","Afrobeat"]
+];
+
+extraSongs.forEach(([title,artist,category,genre])=>{
+  music.push({
+    title,
+    artist,
+    category,
+    genre,
+    id:null
+  });
+});
+
+let activeFilter="Todas";
+let currentMusic=music[0];
+
+function songKey(song){
+  return song.id || (
+    song.title+"|"+song.artist
+  ).toLowerCase();
+}
 
 function getSaved(key){
   try{
-    return JSON.parse(localStorage.getItem(key)) || [];
+    const value=JSON.parse(localStorage.getItem(key));
+    return Array.isArray(value)?value:[];
   }catch(e){
     return [];
   }
@@ -593,13 +659,20 @@ function notify(message){
   toast.textContent=message;
   toast.style.display="block";
   clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>toast.style.display="none",2400);
+  window.toastTimer=setTimeout(()=>{
+    toast.style.display="none";
+  },2400);
 }
 
 function setFilter(filter,button){
   activeFilter=filter;
-  document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll(".chip").forEach(b=>{
+    b.classList.remove("active");
+  });
+
   if(button)button.classList.add("active");
+
   renderMusic();
 }
 
@@ -609,68 +682,6 @@ function normalize(value){
     .replace(/[\u0300-\u036f]/g,"")
     .toLowerCase()
     .trim();
-}
-
-function renderMusic(){
-  const query=normalize(document.getElementById("searchInput").value);
-  const favorites=getSaved("appkota_favorites");
-  const playlist=getSaved("appkota_playlist");
-
-  let results=music.filter(song=>{
-    const text=normalize(song.title+" "+song.artist+" "+song.genre+" "+song.category);
-    const matchesQuery=!query || text.includes(query);
-    let matchesFilter=true;
-
-    if(activeFilter==="Favoritos"){
-      matchesFilter=favorites.includes(song.id);
-    }else if(activeFilter==="Minha lista"){
-      matchesFilter=playlist.includes(song.id);
-    }else if(activeFilter==="Angolanas" || activeFilter==="Internacionais"){
-      matchesFilter=song.category===activeFilter;
-    }else if(activeFilter!=="Todas"){
-      matchesFilter=song.genre===activeFilter;
-    }
-
-    return matchesQuery && matchesFilter;
-  });
-
-  const grid=document.getElementById("musicGrid");
-  document.getElementById("musicCount").textContent=
-    results.length+" música(s)";
-
-  if(!results.length){
-    grid.innerHTML='<div class="empty">Não encontrámos músicas com estes critérios. Experimenta outra pesquisa ou procura no YouTube.</div>';
-    updateStats();
-    return;
-  }
-
-  grid.innerHTML=results.map(song=>{
-    const fav=favorites.includes(song.id);
-    const added=playlist.includes(song.id);
-
-    return `
-      <article class="card">
-        <div class="cover">
-          <img loading="lazy"
-          src="https://i.ytimg.com/vi/${song.id}/hqdefault.jpg"
-          alt="${escapeHTML(song.title)}"
-          onerror="this.style.display='none'">
-        </div>
-        <div class="card-content">
-          <h3>${escapeHTML(song.title)}</h3>
-          <p>${escapeHTML(song.artist)}</p>
-          <p>${escapeHTML(song.category)} · ${escapeHTML(song.genre)}</p>
-          <div class="card-actions">
-            <button class="play" onclick="playMusic('${song.id}')">▶ Ouvir</button>
-            <button onclick="toggleFavorite('${song.id}')">${fav?'❤️':'♡'}</button>
-            <button onclick="togglePlaylist('${song.id}')">${added?'✓ Na lista':'+ Lista'}</button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
-
-  updateStats();
 }
 
 function escapeHTML(value){
@@ -683,30 +694,133 @@ function escapeHTML(value){
   })[char]);
 }
 
-function playMusic(id){
-  const song=music.find(item=>item.id===id);
+function renderMusic(){
+  const query=normalize(
+    document.getElementById("searchInput").value
+  );
+
+  const favorites=getSaved("appkota_favorites");
+  const playlist=getSaved("appkota_playlist");
+
+  const results=music.filter(song=>{
+    const text=normalize(
+      song.title+" "+song.artist+" "+
+      song.genre+" "+song.category
+    );
+
+    const matchesQuery=!query || text.includes(query);
+    let matchesFilter=true;
+    const key=songKey(song);
+
+    if(activeFilter==="Favoritos"){
+      matchesFilter=favorites.includes(key);
+    }else if(activeFilter==="Minha lista"){
+      matchesFilter=playlist.includes(key);
+    }else if(
+      activeFilter==="Angolanas" ||
+      activeFilter==="Internacionais"
+    ){
+      matchesFilter=song.category===activeFilter;
+    }else if(activeFilter!=="Todas"){
+      matchesFilter=song.genre===activeFilter;
+    }
+
+    return matchesQuery && matchesFilter;
+  });
+
+  const grid=document.getElementById("musicGrid");
+
+  document.getElementById("musicCount").textContent=
+    results.length+" música(s)";
+
+  if(!results.length){
+    grid.innerHTML=
+      '<div class="empty">Não encontrámos músicas com estes critérios. Experimenta outra pesquisa ou procura no YouTube.</div>';
+
+    updateStats();
+    return;
+  }
+
+  grid.innerHTML=results.map(song=>{
+    const key=songKey(song);
+    const fav=favorites.includes(key);
+    const added=playlist.includes(key);
+
+    const cover=song.id
+      ? `<img loading="lazy"
+          src="https://i.ytimg.com/vi/${encodeURIComponent(song.id)}/hqdefault.jpg"
+          alt="${escapeHTML(song.title)}"
+          onerror="this.style.display='none'">`
+      : '<span class="music-icon">🎵</span>';
+
+    return `
+      <article class="card">
+        <div class="cover">${cover}</div>
+        <div class="card-content">
+          <h3>${escapeHTML(song.title)}</h3>
+          <p>${escapeHTML(song.artist)}</p>
+          <p>${escapeHTML(song.category)} · ${escapeHTML(song.genre)}</p>
+          <div class="card-actions">
+            <button class="play" onclick="playMusic('${escapeHTML(key)}')">
+              ▶ ${song.id?'Ouvir':'Pesquisar'}
+            </button>
+            <button onclick="toggleFavorite('${escapeHTML(key)}')">
+              ${fav?'❤️':'♡'}
+            </button>
+            <button onclick="togglePlaylist('${escapeHTML(key)}')">
+              ${added?'✓ Na lista':'+ Lista'}
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  updateStats();
+}
+
+function playMusic(key){
+  const song=music.find(item=>songKey(item)===key);
   if(!song)return;
 
   currentMusic=song;
-  document.getElementById("youtubePlayer").src=
-    "https://www.youtube.com/embed/"+encodeURIComponent(id)+"?autoplay=1&rel=0";
+
   document.getElementById("currentTitle").textContent=song.title;
   document.getElementById("currentArtist").textContent=song.artist;
-  document.getElementById("playingLabel").textContent="A reproduzir";
+
+  if(song.id){
+    document.getElementById("youtubePlayer").src=
+      "https://www.youtube.com/embed/"+
+      encodeURIComponent(song.id)+"?autoplay=1&rel=0";
+
+    document.getElementById("playingLabel").textContent=
+      "A reproduzir";
+  }else{
+    document.getElementById("playingLabel").textContent=
+      "Pesquisa no YouTube";
+
+    window.open(
+      "https://www.youtube.com/results?search_query="+
+      encodeURIComponent(song.title+" "+song.artist),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+
   document.getElementById("youtubePlayer").scrollIntoView({
     behavior:"smooth",
     block:"center"
   });
 }
 
-function toggleFavorite(id){
+function toggleFavorite(key){
   let favorites=getSaved("appkota_favorites");
 
-  if(favorites.includes(id)){
-    favorites=favorites.filter(item=>item!==id);
+  if(favorites.includes(key)){
+    favorites=favorites.filter(item=>item!==key);
     notify("Removida dos favoritos");
   }else{
-    favorites.push(id);
+    favorites.push(key);
     notify("Adicionada aos favoritos ❤️");
   }
 
@@ -714,14 +828,14 @@ function toggleFavorite(id){
   renderMusic();
 }
 
-function togglePlaylist(id){
+function togglePlaylist(key){
   let playlist=getSaved("appkota_playlist");
 
-  if(playlist.includes(id)){
-    playlist=playlist.filter(item=>item!==id);
+  if(playlist.includes(key)){
+    playlist=playlist.filter(item=>item!==key);
     notify("Removida da tua lista");
   }else{
-    playlist.push(id);
+    playlist.push(key);
     notify("Adicionada à tua lista 🎵");
   }
 
@@ -732,8 +846,21 @@ function togglePlaylist(id){
 function updateStats(){
   document.getElementById("favoriteCount").textContent=
     getSaved("appkota_favorites").length;
+
   document.getElementById("playlistCount").textContent=
     getSaved("appkota_playlist").length;
+
+  const total=music.length;
+  const percent=Math.min(total/1000*100,100);
+
+  document.getElementById("catalogProgress").textContent=
+    total+" / 1.000";
+
+  document.getElementById("progressPercent").textContent=
+    percent.toFixed(1).replace(".",",")+"%";
+
+  document.getElementById("progressBar").style.width=
+    percent+"%";
 }
 
 function searchYoutube(){
@@ -744,23 +871,28 @@ function searchYoutube(){
     return;
   }
 
-  const url="https://www.youtube.com/results?search_query="+
-    encodeURIComponent(query);
-
-  window.open(url,"_blank","noopener,noreferrer");
-}
-
-function openCurrentOnYoutube(){
-  if(!currentMusic)return;
-
   window.open(
-    "https://www.youtube.com/watch?v="+encodeURIComponent(currentMusic.id),
+    "https://www.youtube.com/results?search_query="+
+    encodeURIComponent(query),
     "_blank",
     "noopener,noreferrer"
   );
 }
 
-document.getElementById("year").textContent=new Date().getFullYear();
+function openCurrentOnYoutube(){
+  if(!currentMusic)return;
+
+  const url=currentMusic.id
+    ? "https://www.youtube.com/watch?v="+encodeURIComponent(currentMusic.id)
+    : "https://www.youtube.com/results?search_query="+
+      encodeURIComponent(currentMusic.title+" "+currentMusic.artist);
+
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
 renderMusic();
 updateStats();
 </script>
