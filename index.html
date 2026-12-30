@@ -83,6 +83,7 @@ function renderMusic(){
 function recordListening(song){const key=songKey(song);let history=getSaved('appkota_history');history=[key,...history.filter(item=>item!==key)].slice(0,40);save('appkota_history',history);}
 function renderRecommendations(){const grid=document.getElementById('recommendationGrid');if(!grid)return;const favorites=getSaved('appkota_favorites'),history=getSaved('appkota_history'),scores={};[...favorites,...history].forEach(key=>{const s=music.find(x=>songKey(x)===key);if(s)scores[s.genre]=(scores[s.genre]||0)+1;});const genres=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]);const items=music.map((song,index)=>({song,index})).filter(x=>hasPlayable(x.song)&&!favorites.includes(songKey(x.song)));items.sort((a,b)=>{const rank=x=>(genres.includes(x.song.genre)?(genres.length-genres.indexOf(x.song.genre))*10:0)+(x.song.popular?3:0);return rank(b)-rank(a);});const chosen=items.slice(0,4);document.getElementById('recommendationHint').textContent=genres.length?'A combinar com os teus géneros favoritos e reproduções recentes':'Sugestões de músicas disponíveis';if(!chosen.length){grid.innerHTML='<div class="empty">Explora mais músicas para receberes novas sugestões.</div>';return;}grid.innerHTML=chosen.map(({song,index})=>{const cover=getCover(song),img=cover?'<img src="'+escapeHTML(cover)+'" alt="Capa de '+escapeHTML(song.title)+'" loading="lazy">':'<span class="music-icon">🎵</span>';return '<article class="card"><div class="cover">'+img+'</div><div class="card-content"><h3>'+escapeHTML(song.title)+'</h3><p>'+escapeHTML(song.artist)+'</p><p>'+escapeHTML(song.genre)+' · '+escapeHTML(song.category)+'</p><div class="card-actions"><button class="play" onclick="playMusic('+index+')">▶ Reproduzir</button><button onclick="toggleFavorite('+index+')">♡ Favorito</button></div></div></article>';}).join('');}
 function playMusic(index){
+ if(radioActive){radioActive=false;radioQueue=[];radioHistory=[];radioCurrentTrack=null;document.getElementById('radioStatus').textContent='Rádio pausada para reproduzir uma música do catálogo.';}
  const song=music[index];if(!song)return;currentIndex=index;recordListening(song);
  document.getElementById('currentTitle').textContent=song.title;
  document.getElementById('currentArtist').textContent=song.artist;
@@ -192,7 +193,7 @@ function nextMusic(){
  playMusic(index);
 }
 function previousMusic(){
- if(radioActive&&radioHistory.length){const previous=radioHistory.pop();radioQueue.unshift(...RADIO_LIBRARY[radioStation].tracks.map((t,i)=>t===previous?-1:i).filter(i=>i>=0));playRadioTrack(previous);return;}
+ if(radioActive&&radioHistory.length){const previous=radioHistory.pop();playRadioTrack(previous);return;}
  if(!music.length)return;
  const index=findPlayable(currentIndex<0?music.length-1:currentIndex-1,-1);
  if(index<0){notify('Não existem músicas reproduzíveis.');return;}
